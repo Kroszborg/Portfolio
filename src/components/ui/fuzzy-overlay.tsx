@@ -12,7 +12,7 @@ export const FuzzyOverlay = () => {
    transition={{
     repeat: Infinity,
 
-    duration: 1,
+    duration: 0.1,
 
     ease: 'linear',
 
