@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 
 import './globals.css';
+import { Toaster } from '@/components/ui/toaster';
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const roboto = Roboto({
@@ -20,6 +21,7 @@ export default function RootLayout({
    {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
    <body className={`${roboto.variable} h-full`}>
     {children}
+    <Toaster />
     <Analytics />
     <SpeedInsights />
     </body>

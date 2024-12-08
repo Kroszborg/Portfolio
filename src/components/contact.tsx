@@ -1,6 +1,7 @@
 'use client';
 import { motion } from 'framer-motion';
 import NeonFigure from './neon-figure';
+import EmailForm from './EmailForm';
 
 export default function Contact() {
  return (
@@ -28,15 +29,7 @@ export default function Contact() {
      {`I'm always open to discussing new projects, creative ideas, or
         opportunities to be part of your vision. Feel free to reach out!`}
     </motion.p>
-    <motion.a
-     initial={{ opacity: 0, x: -20 }}
-     animate={{ opacity: 1, x: 0 }}
-     transition={{ duration: 0.8, delay: 0.7 }}
-     href="mailto:abhimanpanwar6@gmail.com"
-     className="text-xl font-semibold text-theme-primary underline mb-6 hoverable "
-    >
-     abhimanpanwar6@gmail.com
-    </motion.a>
+    <EmailForm />
     <motion.div
      initial={{ opacity: 0, y: 20 }}
      animate={{ opacity: 1, y: 0 }}
