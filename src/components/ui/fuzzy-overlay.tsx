@@ -5,14 +5,13 @@ import { motion } from 'framer-motion';
 export const FuzzyOverlay = () => {
  return (
   <motion.div
-   initial={{ transform: 'translateX(-10%) translateY(-10%)' }}
    animate={{
     transform: 'translateX(10%) translateY(10%)',
    }}
    transition={{
     repeat: Infinity,
 
-    duration: 0.1,
+    duration: 5,
 
     ease: 'linear',
 
