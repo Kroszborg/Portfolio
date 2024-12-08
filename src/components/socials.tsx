@@ -31,16 +31,6 @@ export default function Socials({ className }: { className?: string }) {
             className={cn('flex items-center gap-5 z-10 justify-center', className)}
         >
             <Link
-                className="text-theme-primary font-black hover:scale-125 duration-300 transition-transform delay-0"
-                href="https://medium.com/@kroszborg"
-                target='_blank'
-                aria-label={`Abhiman Panwar's Blogs (opens in the new tab)`}
-            >
-                <motion.div custom={0} variants={iconVariants}>
-                     <span> Blog </span>
-                </motion.div>
-            </Link>
-            <Link
                 href="https://www.linkedin.com/in/abhiman-panwar-272aa7228/"
                 target="_blank"
                 aria-label="Abhiman Panwar's LinkedIn profile (opens in a new tab)"
@@ -65,6 +55,18 @@ export default function Socials({ className }: { className?: string }) {
                 </motion.div>
             </Link>
             <Link
+                href="https://x.com/abhimanpanwar"
+                target="_blank"
+                aria-label="Abhiman Panwar's Twitter profile (opens in a new tab)"
+            >
+                <motion.div custom={2} variants={iconVariants}>
+                    <TwitterIcon
+                        className="fill-theme-primary hover:scale-125 transition-transform duration-200 delay-0"
+                        aria-hidden="true"
+                    />
+                </motion.div>
+            </Link>
+            <Link
                 className="text-theme-primary font-black hover:scale-125 duration-300 transition-transform delay-0"
                 href="https://docs.google.com/document/d/1vyy2-e_Fj9JhI5bLKmpdliicZTI85H2bTcdtDtoHxco/edit?usp=sharing"
                 target="_blank"
@@ -75,15 +77,13 @@ export default function Socials({ className }: { className?: string }) {
                 </motion.div>
             </Link>
             <Link
-                href="https://x.com/abhimanpanwar"
-                target="_blank"
-                aria-label="Abhiman Panwar's Twitter profile (opens in a new tab)"
+                className="text-theme-primary font-black hover:scale-125 duration-300 transition-transform delay-0"
+                href="https://medium.com/@kroszborg"
+                target='_blank'
+                aria-label={`Abhiman Panwar's Blogs (opens in the new tab)`}
             >
-                <motion.div custom={2} variants={iconVariants}>
-                    <TwitterIcon
-                        className="fill-theme-primary hover:scale-125 transition-transform duration-200 delay-0"
-                        aria-hidden="true"
-                    />
+                <motion.div custom={0} variants={iconVariants}>
+                     <span> Blog </span>
                 </motion.div>
             </Link>
         </motion.div>
