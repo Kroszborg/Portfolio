@@ -2,8 +2,8 @@ import { SectionProvider } from '@/components/section-provider';
 import Section from '@/components/section';
 import Frame from '@/components/frame';
 import { Metadata } from 'next';
-import { FuzzyOverlay } from '@/components/ui/fuzzy-overlay';
 import Cursor from '@/components/ui/cursor';
+import { EnhancedOverlay } from '@/components/EnhancedOverlay';
 
 export default function Page() {
  return (
@@ -17,7 +17,7 @@ export default function Page() {
    <SectionProvider>
     <Frame />
     <Section />
-    <FuzzyOverlay />
+    <EnhancedOverlay />
     <Cursor />
    </SectionProvider>
   </main>
