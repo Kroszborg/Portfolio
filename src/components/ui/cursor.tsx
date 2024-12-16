@@ -1,9 +1,11 @@
 'use client';
+
 import { useCallback, useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export default function Cursor() {
  const [isMobile, setIsMobile] = useState(false);
+ const [isLoaded, setIsLoaded] = useState(false);
 
  const bigBallX = useMotionValue(0);
  const bigBallY = useMotionValue(0);
@@ -17,10 +19,10 @@ export default function Cursor() {
 
  const handleMouseMove = useCallback(
   (e: MouseEvent) => {
-   bigBallX.set(e.pageX - 15);
-   bigBallY.set(e.pageY - 15);
-   smallBallX.set(e.pageX - 5);
-   smallBallY.set(e.pageY - 5);
+   bigBallX.set(e.clientX - 15);
+   bigBallY.set(e.clientY - 15);
+   smallBallX.set(e.clientX - 5);
+   smallBallY.set(e.clientY - 5);
   },
   [bigBallX, bigBallY, smallBallX, smallBallY]
  );
@@ -34,37 +36,48 @@ export default function Cursor() {
  const handleMouseLeave = useCallback(() => scale.set(1), [scale]);
 
  useEffect(() => {
-  if (isMobile) return;
+  const checkIsMobile = () => {
+   const isTouchDevice =
+    'ontouchstart' in window || navigator.maxTouchPoints > 0;
+   setIsMobile(isTouchDevice);
+   setIsLoaded(true);
+  };
 
-  const hoverableElements = Array.from(document.querySelectorAll('button, a'));
-  hoverableElements.forEach((el) => el.classList.add('hoverable'));
+  checkIsMobile();
+  window.addEventListener('resize', checkIsMobile);
 
-  document.querySelectorAll('.hoverable').forEach((el) => {
-   el.addEventListener('mouseenter', handleMouseEnter);
-   el.addEventListener('mouseleave', handleMouseLeave);
-  });
+  if (!isMobile) {
+   const hoverableElements = Array.from(document.querySelectorAll('button, a'));
+   hoverableElements.forEach((el) => el.classList.add('hoverable'));
 
-  document.addEventListener('mousemove', handleMouseMove);
-  document.addEventListener('mousedown', handleMouseDown);
-
-  const observer = new MutationObserver(() => {
    document.querySelectorAll('.hoverable').forEach((el) => {
     el.addEventListener('mouseenter', handleMouseEnter);
     el.addEventListener('mouseleave', handleMouseLeave);
    });
-  });
 
-  observer.observe(document.body, { childList: true, subtree: true });
+   document.addEventListener('mousemove', handleMouseMove);
+   document.addEventListener('mousedown', handleMouseDown);
 
-  return () => {
-   document.removeEventListener('mousemove', handleMouseMove);
-   document.removeEventListener('mousedown', handleMouseDown);
-   observer.disconnect();
-   document.querySelectorAll('.hoverable').forEach((el) => {
-    el.removeEventListener('mouseenter', handleMouseEnter);
-    el.removeEventListener('mouseleave', handleMouseLeave);
+   const observer = new MutationObserver(() => {
+    document.querySelectorAll('.hoverable').forEach((el) => {
+     el.addEventListener('mouseenter', handleMouseEnter);
+     el.addEventListener('mouseleave', handleMouseLeave);
+    });
    });
-  };
+
+   observer.observe(document.body, { childList: true, subtree: true });
+
+   return () => {
+    window.removeEventListener('resize', checkIsMobile);
+    document.removeEventListener('mousemove', handleMouseMove);
+    document.removeEventListener('mousedown', handleMouseDown);
+    observer.disconnect();
+    document.querySelectorAll('.hoverable').forEach((el) => {
+     el.removeEventListener('mouseenter', handleMouseEnter);
+     el.removeEventListener('mouseleave', handleMouseLeave);
+    });
+   };
+  }
  }, [
   handleMouseEnter,
   handleMouseLeave,
@@ -73,21 +86,15 @@ export default function Cursor() {
   isMobile,
  ]);
 
- useEffect(() => {
-  const isTouchDevice =
-   'ontouchstart' in window || navigator.maxTouchPoints > 0;
-  setIsMobile(isTouchDevice);
- }, []);
-
- if (isMobile) {
+ if (!isLoaded || isMobile) {
   return null;
  }
 
  return (
-  <div className="pointer-events-none">
+  <div className="pointer-events-none fixed inset-0 z-[1000]">
    {/* Big Circle */}
    <motion.div
-    className="fixed top-0 left-0 mix-blend-difference z-[1000]"
+    className="absolute mix-blend-difference"
     style={{
      x: delayedBigBallX,
      y: delayedBigBallY,
@@ -117,7 +124,7 @@ export default function Cursor() {
 
    {/* Small Circle */}
    <motion.div
-    className="fixed top-0 left-0 mix-blend-difference z-[1000]"
+    className="absolute mix-blend-difference"
     style={{
      x: smallBallX,
      y: smallBallY,
@@ -132,3 +139,4 @@ export default function Cursor() {
   </div>
  );
 }
+
