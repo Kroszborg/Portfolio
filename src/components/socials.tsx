@@ -1,16 +1,13 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import LinkedinIcon from '@/assets/icons/linkedin.svg';
-import GithubIcon from '@/assets/icons/github.svg';
-import TwitterIcon from '@/assets/icons/twitter.svg';
+import { motion, Variants } from 'framer-motion';
 import Link from 'next/link';
+import { LinkedinIcon as LinkedIn, Github, Twitter } from 'lucide-react';
 import { ANIMATION_DURATION } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 
 export default function Socials({ className }: { className?: string }) {
-
-    const iconVariants = {
+    const iconVariants: Variants = {
         hidden: { opacity: 0, scale: 0.3 },
         visible: (i: number) => ({
             opacity: 1,
@@ -22,7 +19,6 @@ export default function Socials({ className }: { className?: string }) {
             },
         }),
     };
-
 
     return (
         <motion.div
@@ -36,8 +32,8 @@ export default function Socials({ className }: { className?: string }) {
                 aria-label="Abhiman Panwar's LinkedIn profile (opens in a new tab)"
             >
                 <motion.div custom={1} variants={iconVariants}>
-                    <LinkedinIcon
-                        className="fill-theme-primary hover:scale-125 transition-transform duration-200 delay-0"
+                    <LinkedIn
+                        className="text-theme-primary hover:scale-125 transition-transform duration-200 delay-0"
                         aria-hidden="true"
                     />
                 </motion.div>
@@ -48,8 +44,8 @@ export default function Socials({ className }: { className?: string }) {
                 aria-label="Abhiman Panwar's GitHub profile (opens in a new tab)"
             >
                 <motion.div custom={2} variants={iconVariants}>
-                    <GithubIcon
-                        className="fill-theme-primary hover:scale-125 transition-transform duration-200 delay-0"
+                    <Github
+                        className="text-theme-primary hover:scale-125 transition-transform duration-200 delay-0"
                         aria-hidden="true"
                     />
                 </motion.div>
@@ -60,20 +56,21 @@ export default function Socials({ className }: { className?: string }) {
                 aria-label="Abhiman Panwar's Twitter profile (opens in a new tab)"
             >
                 <motion.div custom={2} variants={iconVariants}>
-                    <TwitterIcon
-                        className="fill-theme-primary hover:scale-125 transition-transform duration-200 delay-0"
+                    <Twitter
+                        className="text-theme-primary hover:scale-125 transition-transform duration-200 delay-0"
                         aria-hidden="true"
                     />
                 </motion.div>
             </Link>
             <Link
                 className="text-theme-primary font-black hover:scale-125 duration-300 transition-transform delay-0"
-                href="https://docs.google.com/document/d/1vyy2-e_Fj9JhI5bLKmpdliicZTI85H2bTcdtDtoHxco/edit?usp=sharing"
+                href="/abhiman-resume.pdf"
+                download
                 target="_blank"
-                aria-label="Abhiman Panwar's Resume (opens in a new tab)"
+                aria-label="Download Abhiman Panwar's Resume"
             >
                 <motion.div custom={3} variants={iconVariants}>
-                    <span> Resume </span>
+                    <span>Resume</span>
                 </motion.div>
             </Link>
             <Link
@@ -83,9 +80,10 @@ export default function Socials({ className }: { className?: string }) {
                 aria-label={`Abhiman Panwar's Blogs (opens in the new tab)`}
             >
                 <motion.div custom={0} variants={iconVariants}>
-                     <span> Blog </span>
+                     <span>Blog</span>
                 </motion.div>
             </Link>
         </motion.div>
     );
 }
+
