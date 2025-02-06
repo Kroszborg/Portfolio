@@ -67,30 +67,33 @@ export const SECTION_THEME_MAP: {
 };
 
 export const WORKS_ITEMS = [
-  {
-    cover: Aitriplanner,
-    title: 'AI Trip Planner',
-    subject: 'Design and Implementation',
-    description: "AI Trip Planner uses AI-powered algorithms to create personalized travel recommendations and dynamic itineraries.",
-    link: 'https://aitriplanner.vercel.app',
-    techStack: ['Next.js', 'TypeScript', 'Open AI'],
-  },
-  {
-    cover: thewaitercompany,
-    title: 'TheWaiterCompany',
-    subject: 'Prototyping and Implementation',
-    description: "TheWaiterCompany is a QR code-based platform that simplifies restaurant operations through digital ordering and inventory management.",
-    link: 'https://www.thewaitercompany.in/',
-    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
-  },
-  {
-    cover: threepointonefour,
-    title: 'ThreePointOneFour',
-    subject: 'Prototyping and Implementation',
-    description: "Threepointonefour is a platform that helps to make education accessible to students of all backgrounds.",
-    link: 'https://threepointonefour.in/',
-    techStack: ['HTML', 'CSS', 'Javascript'],
-  },
+ {
+  cover: Aitriplanner,
+  title: 'AI Trip Planner',
+  subject: 'Design and Implementation',
+  description:
+   'AI Trip Planner uses AI-powered algorithms to create personalized travel recommendations and dynamic itineraries.',
+  link: 'https://palechatoursandtravels.vercel.app/',
+  techStack: ['Next.js', 'TypeScript', 'Open AI'],
+ },
+ {
+  cover: thewaitercompany,
+  title: 'TheWaiterCompany',
+  subject: 'Prototyping and Implementation',
+  description:
+   'TheWaiterCompany is a QR code-based platform that simplifies restaurant operations through digital ordering and inventory management.',
+  link: 'https://www.thewaitercompany.in/',
+  techStack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+ },
+ {
+  cover: threepointonefour,
+  title: 'ThreePointOneFour',
+  subject: 'Prototyping and Implementation',
+  description:
+   'Threepointonefour is a platform that helps to make education accessible to students of all backgrounds.',
+  link: 'https://threepointonefour.in/',
+  techStack: ['HTML', 'CSS', 'Javascript'],
+ },
 ];
 
 export const WORK_SUBSECTIONS = WORKS_ITEMS.length;
