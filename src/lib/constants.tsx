@@ -5,7 +5,7 @@ import Experiences from '@/components/experiences';
 import Contact from '@/components/contact';
 import Aitriplanner from '@/assets/images/aitriplanner-cover.webp';
 import thewaitercompany from '@/assets/images/thewaitercompany-cover.webp';
-import threepointonefour from '@/assets/images/threepointonefour-cover.webp';
+import webalora from '@/assets/images/webalora-cover.webp'
 
 export const ANIMATION_DURATION = {
   SHORT: 0.2,
@@ -67,6 +67,15 @@ export const SECTION_THEME_MAP: {
 };
 
 export const WORKS_ITEMS = [
+  {
+  cover: webalora,
+  title: 'WebAlora',
+  subject: 'Web Development and Maintenance',
+  description:
+   'Webalora is a Professional IT solutions for finance and legal sectors, delivering excellence in technology services.',
+  link: 'https://webalora.vercel.app/',
+  techStack: ['Next.js', 'Typescript', 'Strapi'],
+ },
  {
   cover: Aitriplanner,
   title: 'AI Trip Planner',
@@ -85,21 +94,13 @@ export const WORKS_ITEMS = [
   link: 'https://www.thewaitercompany.in/',
   techStack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
  },
- {
-  cover: threepointonefour,
-  title: 'ThreePointOneFour',
-  subject: 'Prototyping and Implementation',
-  description:
-   'Threepointonefour is a platform that helps to make education accessible to students of all backgrounds.',
-  link: 'https://threepointonefour.in/',
-  techStack: ['HTML', 'CSS', 'Javascript'],
- },
+ 
 ];
 
 export const WORK_SUBSECTIONS = WORKS_ITEMS.length;
 
 export const experiences = [
+  { date: 'Feb 2025', title: 'WebAlora', role: 'Website Developer' },
   { date: 'Nov 2024', title: 'AITripPlanner', role: 'Full-Stack Developer' },
   { date: 'Oct 2024', title: 'TheWaiterCompany', role: 'Frontend Developer' },
-  { date: 'Nov 2023', title: 'Threepointonefour', role: 'Website Developer' },
 ];

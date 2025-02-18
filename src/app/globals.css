@@ -15,17 +15,21 @@
   --theme-1-secondary: #ffffff;
   --theme-1-accent: #2A3132;
 
- /* Ai trip Planner */
- --theme-2-background: #9d174d;
- --theme-2-primary: #f8d3e2;
- --theme-2-secondary: #ffffff;
- --theme-2-accent: #5c0e2e;
+ /* Web Alora */
+--theme-2-background: #172554;
+  /* Deep navy */
+  --theme-2-primary: #dbeafe;
+  /* Light blue */
+  --theme-2-secondary: #f8fafc;
+  /* Ice white */
+  --theme-2-accent: #1e40af;
+  /* Royal blue */
 
  /* TheWaiterCompany */
- --theme-3-background: #437a7d;
- --theme-3-primary: #ddeae1;
- --theme-3-secondary: #ddeae1;
- --theme-3-accent: #35454f;
+ --theme-3-background: #9d174d;
+ --theme-3-primary: #f8d3e2;
+ --theme-3-secondary: #ffffff;
+ --theme-3-accent: #5c0e2e;
 
  /* ThreePointOneFour */
   --theme-4-background: #ac704d;
