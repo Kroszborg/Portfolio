@@ -28,11 +28,11 @@ export const metadata: Metadata = {
  metadataBase: new URL(process.env.NEXT_PUBLIC_WEBSITE_DOMAIN || 'https://example.com'),
  title: 'Abhiman Panwar | Portfolio',
  description:
-  "Learn about Abhiman Panwar's journey in web development and design, explore his projects, and stay updated through his blog, where he shares insights and experiences from his work.",
+  "Learn about Abhiman Panwar's journey in web development and design, explore his projects where he shares insights and experiences from his work.",
  openGraph: {
   title: 'Abhiman Panwar | Portfolio',
   description:
-   "Learn about Abhiman Panwar's journey in web development and design, explore his projects, and stay updated through his blog, where he shares insights and experiences from his work.",
+   "Learn about Abhiman Panwar's journey in web development and design, explore his projects where he shares insights and experiences from his work.",
   images: [
    {
     url: '/thumbnail.png',
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   card: 'summary_large_image',
   title: 'Abhiman Panwar | Portfolio',
   description:
-   "Learn about Abhiman Panwar's journey in web development and design, explore his projects, and stay updated through his blog, where he shares insights and experiences from his work.",
+   "Learn about Abhiman Panwar's journey in web development and design, explore his projects where he shares insights and experiences from his work.",
   images: ['/thumbnail.png'],
  },
 };
