@@ -33,19 +33,19 @@ export default function About() {
  };
 
  return (
-  <div className="relative flex flex-col w-full h-full min-h-screen p-4 sm:p-6 md:p-8 overscroll-none">
-   <div className="w-full max-w-4xl mx-auto flex flex-col h-full pt-24 sm:pt-32 md:pt-40 lg:pt-48">
+  <div className="relative flex flex-col w-full h-full min-h-screen p-4 sm:p-4 md:p-2 overscroll-none">
+   <div className="w-full max-w-4xl mx-auto flex flex-col h-full pt-8 sm:pt-8 md:pt-10 lg:pt-24">
     {/* About Me Section - Always visible */}
     <div className="mb-3 sm:mb-4 flex-shrink-0">
      <div className="text-white space-y-1">
-      <p className="leading-relaxed text-xm sm:text-sm md:text-base lg:text-lg">
+      <p className="leading-relaxed text-xs sm:text-sm md:text-base lg:text-lg">
        I&apos;m{' '}
        <span className="text-theme-primary font-semibold">Abhiman Panwar</span>,
        a passionate frontend developer specializing in creating intuitive,
        performant web experiences with React, Next.js, and TypeScript.
       </p>
 
-      <p className="leading-relaxed text-xm sm:text-sm md:text-base lg:text-lg">
+      <p className="leading-relaxed text-xs sm:text-sm md:text-base lg:text-lg">
        Currently at <span className="text-theme-primary">WebAlora</span>, I
        develop websites combining technical excellence with creative
        problem-solving.
@@ -54,48 +54,50 @@ export default function About() {
     </div>
 
     {/* Tab Navigation - Fixed on smaller screens */}
-    <div className="border-b border-theme-accent border-opacity-30 mb-3 sticky top-0 bg-theme-background z-10 -mx-4 px-4 sm:-mx-6 sm:px-6 md:-mx-8 md:px-8 py-1 flex-shrink-0">
-     <div className="tab-navigation flex justify-between sm:justify-start overflow-x-auto">
+    <div className="border-b border-theme-accent border-opacity-30 mb-3 sticky top-0 bg-theme-background z-10 -mx-4 px-2 sm:-mx-6 sm:px-6 md:-mx-8 md:px-8 py-1 flex-shrink-0">
+     <div className="tab-navigation flex justify-between overflow-x-auto no-scrollbar">
       {[
        {
         id: 'skills',
         label: 'Skills',
-        icon: <Terminal className="h-3 w-3 sm:h-4 sm:w-4" />,
+        icon: <Terminal className="h-2.5 w-2.5 sm:h-4 sm:w-4" />,
        },
        {
         id: 'journey',
         label: 'Journey',
-        icon: <Compass className="h-3 w-3 sm:h-4 sm:w-4" />,
+        icon: <Compass className="h-2.5 w-2.5 sm:h-4 sm:w-4" />,
        },
        {
         id: 'education',
         label: 'Education',
-        icon: <Book className="h-3 w-3 sm:h-4 sm:w-4" />,
+        icon: <Book className="h-2.5 w-2.5 sm:h-4 sm:w-4" />,
        },
        {
         id: 'values',
         label: 'Values',
-        icon: <Heart className="h-3 w-3 sm:h-4 sm:w-4" />,
+        icon: <Heart className="h-2.5 w-2.5 sm:h-4 sm:w-4" />,
        },
        {
         id: 'code',
-        label: 'Code Style',
-        icon: <Code className="h-3 w-3 sm:h-4 sm:w-4" />,
+        label: 'Code',
+        icon: <Code className="h-2.5 w-2.5 sm:h-4 sm:w-4" />,
        },
       ].map((tab) => (
        <button
         key={tab.id}
         onClick={() => setActiveTab(tab.id)}
-        className={`tab-item flex items-center gap-1 px-2 sm:px-3 py-1.5 sm:py-2 text-2xs sm:text-xs md:text-sm whitespace-nowrap transition-all duration-200 relative ${
+        className={`tab-item flex items-center gap-0.5 px-1.5 sm:px-3 py-1 sm:py-2 text-[10px] sm:text-xs md:text-sm whitespace-nowrap transition-all duration-200 relative ${
          activeTab === tab.id
           ? 'text-theme-primary font-medium'
           : 'text-theme-secondary hover:text-theme-primary'
         }`}
        >
-        <span className="flex items-center justify-center w-4 h-4 sm:w-5 sm:h-5">
+        <span className="flex items-center justify-center w-3.5 h-3.5 sm:w-5 sm:h-5">
          {tab.icon}
         </span>
-        <span className="hidden sm:inline">{tab.label}</span>
+        <span className="sm:inline">
+         {tab.id === 'code' ? 'Code' : tab.label}
+        </span>
         {activeTab === tab.id && (
          <motion.div
           className="absolute bottom-0 left-0 right-0 h-0.5 bg-theme-primary"
@@ -113,8 +115,8 @@ export default function About() {
      className="flex-grow overflow-y-auto custom-scrollbar pr-1 -mr-1"
      style={{
       maxHeight: viewportHeight
-       ? `calc(${viewportHeight}px - 220px)`
-       : 'calc(100vh - 220px)',
+       ? `calc(${viewportHeight}px - 180px)`
+       : 'calc(100vh - 180px)',
       scrollbarGutter: 'stable',
      }}
     >
@@ -195,30 +197,6 @@ export default function About() {
            </div>
           </div>
          ))}
-        </div>
-
-        <div className="mt-3">
-         <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-bold text-theme-primary mb-1.5">
-          Certifications
-         </h3>
-         <div className="space-y-1.5">
-          <div className="bg-theme-accent bg-opacity-20 p-2 rounded-lg">
-           <p className="text-xs sm:text-sm md:text-base font-semibold text-theme-primary">
-            Machine Learning Specialization
-           </p>
-           <p className="text-theme-secondary text-2xs sm:text-xs md:text-sm">
-            DeepLearning.AI & Stanford Online, Nov 2024
-           </p>
-          </div>
-          <div className="bg-theme-accent bg-opacity-20 p-2 rounded-lg">
-           <p className="text-xs sm:text-sm md:text-base font-semibold text-theme-primary">
-            Google Cybersecurity Certificate
-           </p>
-           <p className="text-theme-secondary text-2xs sm:text-xs md:text-sm">
-            Google, Nov 2024
-           </p>
-          </div>
-         </div>
         </div>
        </motion.div>
       )}
