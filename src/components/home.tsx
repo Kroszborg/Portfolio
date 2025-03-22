@@ -90,14 +90,24 @@ export default function Home() {
         </span>
         stuff together
       </p>
-      <button
-        onClick={() => {
-          setSectionIndex(Sections.Contact);
-        }}
-        className="text-theme-background text-lg rounded-2xl bg-white text-theme-4 hover:bg-theme-accent font-semibold hover:text-white px-24 py-3 mt-5 delay-0 hover:px-28 hoverable active:brightness-80 hover:tracking-widest transition-all duration-500 hover:shadow-2xl shadow-white relative"
-      >
-        Contact me
-      </button>
+      <div className="flex space-x-4 mt-5">
+        <button
+          onClick={() => {
+        setSectionIndex(Sections.Contact);
+          }}
+          className="text-theme-background text-lg rounded-2xl bg-white text-theme-4 hover:bg-theme-accent font-semibold hover:text-white px-24 py-3 delay-0 hover:px-28 hoverable active:brightness-80 hover:tracking-widest transition-all duration-500 hover:shadow-2xl shadow-white relative"
+        >
+          Contact me
+        </button>
+        <button
+          onClick={() => {
+        setSectionIndex(Sections.About);
+          }}
+          className="text-theme-background text-lg rounded-2xl bg-white text-theme-4 hover:bg-theme-accent font-semibold hover:text-white px-24 py-3 delay-0 hover:px-28 hoverable active:brightness-80 hover:tracking-widest transition-all duration-500 hover:shadow-2xl shadow-white relative"
+        >
+          About me
+        </button>
+      </div>
     </div>
   );
 }

@@ -2,7 +2,6 @@ import { Roboto } from 'next/font/google';
 import { GoogleTagManager } from '@next/third-parties/google';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -18,13 +17,32 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
  return (
   <html lang="en" className="h-full">
+   <head>
+    <script
+     type="application/ld+json"
+     dangerouslySetInnerHTML={{
+      __html: JSON.stringify({
+       '@context': 'https://schema.org',
+       '@type': 'Person',
+       name: 'Abhiman Panwar',
+       url: process.env.NEXT_PUBLIC_WEBSITE_DOMAIN || 'https://kroszborg.co',
+       jobTitle: 'Frontend Developer',
+       sameAs: [
+        'https://github.com/Kroszborg',
+        'https://www.linkedin.com/in/abhiman-panwar-272aa7228/',
+        'https://x.com/abhimanpanwar',
+       ],
+      }),
+     }}
+    />
+   </head>
    {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
    <body className={`${roboto.variable} h-full`}>
     {children}
     <Toaster />
     <Analytics />
     <SpeedInsights />
-    </body>
+   </body>
   </html>
  );
 }

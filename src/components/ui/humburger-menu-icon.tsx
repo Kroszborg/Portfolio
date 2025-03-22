@@ -1,8 +1,12 @@
 import React, { useState } from "react";
 import { MotionConfig, motion } from "framer-motion";
 
-export const AnimatedHamburgerButton = () => {
-  const [active, setActive] = useState(false);
+interface AnimatedHamburgerButtonProps {
+  active: boolean;
+}
+
+export function AnimatedHamburgerButton({}: AnimatedHamburgerButtonProps) {
+  const [isActive, setIsActive] = useState(false);
   return (
     <MotionConfig
       transition={{
@@ -12,8 +16,8 @@ export const AnimatedHamburgerButton = () => {
     >
       <motion.button
         initial={false}
-        animate={active ? "open" : "closed"}
-        onClick={() => setActive((pv) => !pv)}
+        animate={isActive ? "open" : "closed"}
+        onClick={() => setIsActive((pv) => !pv)}
         className="relative h-20 w-20 rounded-full bg-white/0 transition-colors hover:bg-white/20"
       >
         <motion.span

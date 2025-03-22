@@ -8,11 +8,12 @@ import { EnhancedOverlay } from '@/components/EnhancedOverlay';
 export default function Page() {
  return (
   <main
-   id="portfolio"
+   id="main-content"
    className="h-full touch-none w-full relative overflow-hidden overscroll-none"
    style={{
     WebkitOverflowScrolling: 'auto',
    }}
+   aria-label="Abhiman Panwar's Portfolio"
   >
    <SectionProvider>
     <Frame />
@@ -25,7 +26,9 @@ export default function Page() {
 }
 
 export const metadata: Metadata = {
- metadataBase: new URL(process.env.NEXT_PUBLIC_WEBSITE_DOMAIN || 'https://example.com'),
+ metadataBase: new URL(
+  process.env.NEXT_PUBLIC_WEBSITE_DOMAIN || 'https://example.com'
+ ),
  title: 'Abhiman Panwar | Portfolio',
  description:
   "Learn about Abhiman Panwar's journey in web development and design, explore his projects where he shares insights and experiences from his work.",
@@ -52,4 +55,3 @@ export const metadata: Metadata = {
   images: ['/thumbnail.png'],
  },
 };
-

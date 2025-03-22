@@ -5,8 +5,10 @@ export type Direction = 'up' | 'down';
 export enum Sections {
   Home = 0,
   Works = 1,
-  Experience = 2,
-  Contact = 3,
+  Projects = 2,  // New section
+  About = 3,     // New section
+  Experience = 4, // Moved down
+  Contact = 5,    // Moved down
 }
 
 export type Section = {
@@ -48,4 +50,19 @@ export type PostMetadata = {
 export type PostContent = {
   content: string;
   metadata: PostMetadata;
+};
+
+export type Project = {
+  cover: string;
+  title: string;
+  subject: string;
+  description: string;
+  link: string; 
+  demoLink?: string;
+  techStack: string[];
+};
+
+export type SkillCategory = {
+  category: string;
+  items: string[];
 };
