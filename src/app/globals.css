@@ -16,14 +16,14 @@
   --theme-1-accent: #2A3132;
 
   /* Web Alora */
-  --theme-2-background: #172554; 
-  --theme-2-primary: #dbeafe;   
-  --theme-2-secondary: #f8fafc;  
-  --theme-2-accent: #1e40af;    
+  --theme-2-background: #172554;
+  --theme-2-primary: #dbeafe;
+  --theme-2-secondary: #f8fafc;
+  --theme-2-accent: #1e40af;
 
   /* Sparkonomy */
   --theme-3-background: #2b1b54;
-  --theme-3-primary: #d8c2ff;    
+  --theme-3-primary: #d8c2ff;
   --theme-3-secondary: #f3eaff;
   --theme-3-accent: #5727c0;
 
@@ -40,10 +40,10 @@
   --theme-5-accent: #1e6186;
 
   /* MetaMorpher project */
-  --theme-6-background: #1a3a3a; 
-  --theme-6-primary: #c2f0e3;  
-  --theme-6-secondary: #e0fff7; 
-  --theme-6-accent: #0d5c63;   
+  --theme-6-background: #1a3a3a;
+  --theme-6-primary: #c2f0e3;
+  --theme-6-secondary: #e0fff7;
+  --theme-6-accent: #0d5c63;
 
   /* AI Trip Planner project */
   --theme-7-background: #9d174d;
@@ -52,212 +52,530 @@
   --theme-7-accent: #5c0e2e;
 
   /* WaveX project */
- --theme-8-background: #1c2536;  
---theme-8-primary: #63cdff;   
---theme-8-secondary: #e2f3ff;  
---theme-8-accent: #3282b8;     
+  --theme-8-background: #1c2536;
+  --theme-8-primary: #63cdff;
+  --theme-8-secondary: #e2f3ff;
+  --theme-8-accent: #3282b8;
 
   /* about - Deep Space Blue */
   --theme-9-background: #0a192f;
-  --theme-9-primary: #e6f1ff;   
-  --theme-9-secondary: #ccd6f6;  
-  --theme-9-accent: #233554;    
+  --theme-9-primary: #e6f1ff;
+  --theme-9-secondary: #ccd6f6;
+  --theme-9-accent: #233554;
 
   --background: #ffffff;
   --foreground: #171717;
 }
 
 @layer base {
- * {
-  @apply transition-colors;
- }
 
- #portfolio * {
-  @apply !cursor-none select-none;
- }
+  /* General styles */
+  * {
+    @apply transition-colors border-border;
+  }
 
- #portfolio img {
-  @apply pointer-events-none;
- }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.is-mobile {
+    cursor: auto !important;
+  }
+
+  html.is-mobile * {
+    cursor: auto !important;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    overscroll-behavior: none;
+  }
+
+  /* Cursor styles for portfolio */
+  #portfolio * {
+    @apply !cursor-none select-none;
+  }
+
+  #portfolio img {
+    @apply pointer-events-none;
+  }
+
+  /* Focus styles for accessibility */
+  .focus-visible-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theme-primary focus-visible:ring-opacity-75;
+  }
+
+  button,
+  a {
+    @apply focus-visible-ring;
+  }
+
+  /* Better text contrast */
+  .text-theme-primary {
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.2);
+  }
+
+  .text-white {
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Theme variables for shadcn */
   :root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 222.2 47.4% 11.2%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 222.2 84% 4.9%;
-  --chart-1: 12 76% 61%;
-  --chart-2: 173 58% 39%;
-  --chart-3: 197 37% 24%;
-  --chart-4: 43 74% 66%;
-  --chart-5: 27 87% 67%;
-  --radius: 0.5rem;
- }
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+
+  /* Dark mode theme variables */
   .dark {
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
-  --card: 222.2 84% 4.9%;
-  --card-foreground: 210 40% 98%;
-  --popover: 222.2 84% 4.9%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 210 40% 98%;
-  --primary-foreground: 222.2 47.4% 11.2%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 212.7 26.8% 83.9%;
-  --chart-1: 220 70% 50%;
-  --chart-2: 160 60% 45%;
-  --chart-3: 30 80% 55%;
-  --chart-4: 280 65% 60%;
-  --chart-5: 340 75% 55%;
- }
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
 }
 
 @layer components {
- .hoverText {
-  transition:
-   0.3s font-weight,
-   0.3s color;
- }
 
- .hoverText:hover {
-  font-weight: 900;
-  color: var(--theme-primary);
- }
+  /* Hover text effect */
+  .hoverText {
+    transition:
+      0.3s font-weight,
+      0.3s color;
+  }
 
- .hoverText:hover + .hoverText {
-  font-weight: 500;
-  color: var(--theme-secondary);
- }
+  .hoverText:hover {
+    font-weight: 900;
+    color: var(--theme-primary);
+  }
 
- .hoverText:hover + .hoverText + .hoverText {
-  font-weight: 300;
- }
+  .hoverText:hover+.hoverText {
+    font-weight: 500;
+    color: var(--theme-secondary);
+  }
 
- .hoverText:has(+ .hoverText:hover) {
-  font-weight: 500;
-  color: var(--theme-secondary);
- }
+  .hoverText:hover+.hoverText+.hoverText {
+    font-weight: 300;
+  }
 
- .hoverText:has(+ .hoverText + .hoverText:hover) {
-  font-weight: 300;
- }
+  .hoverText:has(+ .hoverText:hover) {
+    font-weight: 500;
+    color: var(--theme-secondary);
+  }
 
- .neon-path {
-  @apply stroke-current text-cyan-400 stroke-[2px];
-  filter: drop-shadow(0 0 6px #0ff) drop-shadow(0 0 12px #0ff);
-  animation: neon-glow 1.5s ease-in-out infinite alternate;
- }
+  .hoverText:has(+ .hoverText + .hoverText:hover) {
+    font-weight: 300;
+  }
+
+  /* Neon effect */
+  .neon-path {
+    @apply stroke-current text-cyan-400 stroke-[2px];
+    filter: drop-shadow(0 0 6px #0ff) drop-shadow(0 0 12px #0ff);
+    animation: neon-glow 1.5s ease-in-out infinite alternate;
+  }
+
+  /* Email form */
+  .emailForm {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .emailForm input,
+  .emailForm textarea {
+    margin: 10px 5px;
+  }
+
+  /* Tab navigation for About page */
+  .tab-navigation {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .tab-navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-item {
+    scroll-snap-align: center;
+    flex-shrink: 0;
+  }
+
+  /* Hamburger menu styles */
+  .hamburger-line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--theme-primary);
+    border-radius: 9999px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+  }
+
+  /* Desktop navigation menu */
+  .desktop-nav-toggle div {
+    height: 2px;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+  }
+
+  .desktop-nav-toggle:hover div {
+    margin: 5px 0;
+  }
 }
 
 @layer utilities {
- .text-balance {
-  text-wrap: balance;
- }
 
- .transition-colors {
-  transition-property: color, background-color, border-color,
-   text-decoration-color, fill, stroke;
-  transition-duration: 0.2s;
-  transition-delay: 0.4s; /* value should be exact as animation config duration in constants */
- }
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Transition utilities */
+  .transition-colors {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke;
+    transition-duration: 0.2s;
+    transition-delay: 0.4s;
+    /* value should be exact as animation config duration in constants */
+  }
+
+  /* Scroll utilities */
+  .prevent-scroll {
+    overflow: hidden !important;
+    touch-action: none !important;
+    -webkit-overflow-scrolling: auto !important;
+    position: fixed;
+    width: 100%;
+  }
+
+  /* Viewport height with fallback for iOS */
+  .h-screen-safe {
+    height: 100vh;
+    /* fallback */
+    height: calc(var(--vh, 1vh) * 100);
+  }
+
+  /* Scrollbar styles */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) rgba(0, 0, 0, 0.1);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Animation utilities */
+  .group-hover\:animate-grow {
+    animation: none;
+  }
+
+  .group:hover .group-hover\:animate-grow {
+    animation: grow 1s ease-in-out infinite;
+  }
 }
 
+/* Animations */
 @keyframes neon-glow {
- from {
-  filter: drop-shadow(0 0 8px #0ff) drop-shadow(0 0 16px #0ff);
- }
- to {
-  filter: drop-shadow(0 0 16px #0ff) drop-shadow(0 0 32px #0ff);
- }
+  from {
+    filter: drop-shadow(0 0 8px #0ff) drop-shadow(0 0 16px #0ff);
+  }
+
+  to {
+    filter: drop-shadow(0 0 16px #0ff) drop-shadow(0 0 32px #0ff);
+  }
 }
 
-.emailForm {
-  display: flex;
-  flex-direction: column;
+@keyframes grow {
+
+  0%,
+  100% {
+    width: 100%;
+  }
+
+  50% {
+    width: 50%;
+  }
 }
 
-input,
-textarea {
-  margin: 10px 5px;
+/* Mobile nav styles */
+@media (max-width: 1023px) {
+  .mobile-nav-item {
+    font-size: 1.5rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.85;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .mobile-nav-item:hover,
+  .mobile-nav-item:focus {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  .mobile-nav-item.active {
+    opacity: 1;
+    font-weight: 600;
+  }
+
+  .mobile-menu-container {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
 }
 
-@layer base {
-  * {
-    @apply border-border;
- }
-  body {
-    @apply bg-background text-foreground;
- }
-}
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .hoverable {
+    transition: none !important;
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+/* Smaller screens optimizations */
+@media (max-width: 640px) {
+
+  /* Make horizontal padding more consistent on small screens */
+  .section-content {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Reduce text sizes for small screens */
+  h1,
+  .text-4xl {
+    font-size: 1.875rem !important;
+    /* 30px */
+  }
+
+  h2,
+  .text-3xl {
+    font-size: 1.5rem !important;
+    /* 24px */
+  }
+
+  h3,
+  .text-2xl {
+    font-size: 1.25rem !important;
+    /* 20px */
+  }
+
+  .text-xl {
+    font-size: 1.125rem !important;
+    /* 18px */
+  }
+
+  /* Improve spacing on mobile */
+  .mb-8 {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .gap-5 {
+    gap: 0.75rem !important;
+  }
+
+  /* Make buttons more tappable on mobile */
+  button,
+  [role="button"],
+  a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Ensure proper spacing in the mobile menu */
+  .mobile-menu-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.15);
-  border-radius: 20px;
+/* Fix height issues on smaller screens */
+@media (max-height: 600px) {
+  .mobile-nav-item {
+    font-size: 1.25rem;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.25rem;
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.25);
+/* Landscape orientation handling */
+@media (max-height: 500px) and (orientation: landscape) {
+  .section-content {
+    padding-top: 60px;
+    /* Make space for the fixed header */
+  }
+
+  .mobile-landscape-scroll {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+
+  /* Adjust layout for landscape mode */
+  .landscape-flex-row {
+    flex-direction: row !important;
+  }
+
+  .landscape-h-auto {
+    height: auto !important;
+  }
 }
 
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
+/* Desktop specific styles */
+@media (min-width: 1024px) {
+  .desktop-nav-toggle div {
+    height: 2px;
+    margin: 4px 0;
+    transition: all 0.3s ease;
+  }
+
+  .desktop-nav-toggle:hover div {
+    margin: 5px 0;
+  }
 }
 
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* iOS specific fixes */
+@supports (-webkit-touch-callout: none) {
+
+  /* iOS-specific viewport height fix */
+  .h-dvh {
+    height: 100vh;
+    /* Fallback */
+    height: calc(var(--vh, 1vh) * 100);
+  }
+
+  /* Fix for notched iOS devices */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Fix for iOS 100vh issues */
+  @media (max-width: 767px) {
+
+    body,
+    html,
+    #main-content {
+      height: -webkit-fill-available;
+      overflow: hidden;
+    }
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
+/* Safari-specific fixes */
+@media not all and (min-resolution:.001dpcm) {
+  @supports (-webkit-appearance:none) {
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      -ms-overflow-style: none;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+/* Dark mode customizations */
+@media (prefers-color-scheme: dark) {
+  .theme-auto {
+    --theme-background: var(--theme-dark-background, #121212);
+    --theme-primary: var(--theme-dark-primary, #ffffff);
+    --theme-secondary: var(--theme-dark-secondary, #a0a0a0);
+    --theme-accent: var(--theme-dark-accent, #2a3132);
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.15);
-  border-radius: 20px;
-}
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.25);
-}
-.hide-scrollbar::-webkit-scrollbar {
-  display: none;
-}
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 
-.hide-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  .animate-none-on-reduce {
+    animation: none !important;
+    transition: none !important;
+  }
 }

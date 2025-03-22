@@ -44,9 +44,9 @@ export default function Works() {
  ];
 
  return (
-  <div className="relative flex items-center justify-center mx-auto px-5">
-   <div className="relative flex flex-col lg:flex-row items-center justify-center">
-    <div className="relative border-theme-accent border-[12px] overflow-hidden rounded-3xl">
+  <div className="relative flex items-center justify-center mx-auto px-4 sm:px-5 py-4 md:py-0">
+   <div className="relative flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-0">
+    <div className="relative border-theme-accent border-[6px] sm:border-[8px] md:border-[12px] overflow-hidden rounded-2xl md:rounded-3xl max-w-full">
      <Image
       priority
       loading="eager"
@@ -54,7 +54,7 @@ export default function Works() {
       height={540}
       src={cover}
       alt={`${title} cover`}
-      className="2xl:w-[920px] xl:w-[720px] lg:w-[540px]"
+      className="w-full min-w-[280px] 2xl:w-[920px] xl:w-[720px] lg:w-[540px]"
      />
 
      {overlayColors.map((color, index) => (
@@ -70,18 +70,19 @@ export default function Works() {
      ))}
     </div>
 
-    <div className="relative flex flex-col md:max-w-lg lg:w-96 pt-5 pb-5 pr-4 lg:px-9 lg:pt-10 border-theme-accent lg:border-2 lg:right-28 rounded-3xl z-10">
+    <div className="relative flex flex-col w-full md:max-w-lg lg:w-96 pt-4 pb-4 px-4 lg:px-9 lg:pt-10 border-theme-accent border lg:border-2 lg:right-28 rounded-2xl md:rounded-3xl z-10">
      <h4 className="text-sm lg:text-lg text-theme-primary mb-1 lg:mb-3">
       {subject}
      </h4>
-     <h3 className="text-2xl font-bold text-white mb-2 ">{title}</h3>
-     <p className="h-20 text-white mb-8 font-semibold">{description}</p>
-
-     <div className="flex flex-wrap gap-2 mb-4 lg:mb-8">
+     <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">{title}</h3>
+     <p className="h-auto sm:h-20 text-sm sm:text-base text-white mb-4 sm:mb-8 font-semibold">
+      {description}
+     </p>
+     <div className="flex flex-wrap gap-2 mb-4">
       {techStack.map((tech, index) => (
        <span
         key={index}
-        className="bg-theme-background border-theme-primary border rounded-2xl text-theme-primary px-3 py-1 text-xs font-semibold"
+        className="bg-theme-background border-theme-primary border rounded-2xl text-theme-primary px-2 py-0.5 text-xs font-semibold"
        >
         {tech}
        </span>
@@ -92,7 +93,7 @@ export default function Works() {
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      className={`text-center bg-theme-primary hoverable  transition-all delay-0   hover:tracking-widest font-bold text-theme-background text-sm px-6 py-2 rounded-xl ${
+      className={`text-center bg-theme-primary hoverable transition-all delay-0 hover:tracking-widest font-bold text-theme-background text-sm px-4 sm:px-6 py-2 rounded-xl ${
        isTransitioning ? '' : 'z-30 relative'
       }`}
      >

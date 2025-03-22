@@ -16,6 +16,28 @@ export const ANIMATION_DURATION = {
  SHORT: 0.2,
  MEDIUM: 0.4,
  LONG: 0.8,
+ MOBILE: {
+  SHORT: 0.15,
+  MEDIUM: 0.3,
+  LONG: 0.6,
+ },
+};
+
+export const mobileButtonVariants = {
+ hidden: { opacity: 0, y: 10 },
+ visible: (i: number) => ({
+  opacity: 1,
+  y: 0,
+  transition: {
+   delay: i * 0.1,
+   duration: 0.5,
+  },
+ }),
+ exit: {
+  opacity: 0,
+  y: 10,
+  transition: { duration: 0.3 },
+ },
 };
 
 export const SECTIONS: Section[] = [

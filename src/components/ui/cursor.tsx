@@ -38,9 +38,19 @@ export default function Cursor() {
  useEffect(() => {
   const checkIsMobile = () => {
    const isTouchDevice =
-    'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    'ontouchstart' in window ||
+    navigator.maxTouchPoints > 0 ||
+    window.matchMedia('(pointer: coarse)').matches;
+
    setIsMobile(isTouchDevice);
    setIsLoaded(true);
+
+   // Hide cursor on mobile devices
+   if (isTouchDevice) {
+    document.documentElement.classList.add('is-mobile');
+   } else {
+    document.documentElement.classList.remove('is-mobile');
+   }
   };
 
   checkIsMobile();

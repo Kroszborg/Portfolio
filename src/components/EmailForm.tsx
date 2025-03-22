@@ -200,29 +200,29 @@ const EmailForm: React.FC = () => {
        className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-40"
        onClick={toggleForm}
       />
-      <motion.div
-       initial={{ opacity: 0, scale: 0.9 }}
-       animate={{ opacity: 1, scale: 1 }}
-       exit={{ opacity: 0, scale: 0.9 }}
-       transition={{ duration: 0.3 }}
-       className="fixed inset-0 flex items-center justify-center z-50 p-4"
+            <motion.div
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.9 }}
+      transition={{ duration: 0.3 }}
+      className="fixed inset-0 flex items-center justify-center z-50 p-4 sm:p-6"
       >
-       <Card className="w-full max-w-md bg-theme-accent text-theme-primary shadow-xl rounded-xl overflow-hidden">
-        <CardHeader className="p-6 border-b border-theme-background border-opacity-20">
-         <div className="flex justify-between items-center">
-          <h2 className="text-2xl font-bold flex items-center gap-2">
-           <MessageSquare className="h-5 w-5" />
-           Send a Message
+      <Card className="w-full max-w-md bg-theme-accent text-theme-primary shadow-xl rounded-xl overflow-hidden">
+        <CardHeader className="p-4 sm:p-6 border-b20">
+        <div className="flex justify-between items-center">
+          <h2 className="text-xl sm:text-2xl font-bold flex items-center gap-2">
+          <MessageSquare className="h-5 w-5" />
+          Send a Message
           </h2>
           <Button
-           onClick={toggleForm}
-           variant="ghost"
-           size="icon"
-           className="text-theme-primary hover:text-theme-secondary focus:outline-none"
+          onClick={toggleForm}
+          variant="ghost"
+          size="icon"
+          className="text-theme-primary hover:text-theme-secondary focus:outline-none"
           >
-           <X className="h-6 w-6" />
+          <X className="h-6 w-6" />
           </Button>
-         </div>
+        </div>
         </CardHeader>
         <CardContent className="p-6">
          <form onSubmit={handleSubmit} className="space-y-4">

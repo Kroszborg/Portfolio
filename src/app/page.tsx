@@ -4,6 +4,8 @@ import Frame from '@/components/frame';
 import { Metadata } from 'next';
 import Cursor from '@/components/ui/cursor';
 import { EnhancedOverlay } from '@/components/EnhancedOverlay';
+import ErrorBoundary from '@/components/error-boundary';
+
 
 export default function Page() {
  return (
@@ -15,12 +17,14 @@ export default function Page() {
    }}
    aria-label="Abhiman Panwar's Portfolio"
   >
-   <SectionProvider>
-    <Frame />
-    <Section />
-    <EnhancedOverlay />
-    <Cursor />
-   </SectionProvider>
+   <ErrorBoundary>
+    <SectionProvider>
+     <Frame />
+     <Section />
+     <EnhancedOverlay />
+     <Cursor />
+    </SectionProvider>
+   </ErrorBoundary>
   </main>
  );
 }

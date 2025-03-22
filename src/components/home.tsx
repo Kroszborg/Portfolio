@@ -63,52 +63,52 @@ export default function Home() {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen w-full relative">
-      <div className="relative flex items-center justify-center w-full h-[50vh]">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Image
-            id="cover"
-            className="w-52 md:w-72 lg:w-80 object-contain"
-            src={IntroFigure}
-            alt="figure"
-            priority
-            loading="eager"
-          />
-        </div>
-        <div id="text-effect" className="relative mix-blend-difference">
-          <BubbleText
-            className="text-[calc(100vw/6)] font-light text-theme-primary"
-            text="Abhiman"
-          />
-        </div>
-      </div>
-
-      <p className="text-2xl mt-10 sm:text-4xl text-white sm:mt-2 text-center relative">
-        Let&apos;s create
-        <span className="text-theme-primary">
-          <i>{` cool `}</i>
-        </span>
-        stuff together
-      </p>
-      <div className="flex space-x-4 mt-5">
-        <button
-          onClick={() => {
-        setSectionIndex(Sections.Contact);
-          }}
-          className="text-theme-background text-lg rounded-2xl bg-white text-theme-4 hover:bg-theme-accent font-semibold hover:text-white px-24 py-3 delay-0 hover:px-28 hoverable active:brightness-80 hover:tracking-widest transition-all duration-500 hover:shadow-2xl shadow-white relative"
-        >
-          Contact me
-        </button>
-        <button
-          onClick={() => {
-        setSectionIndex(Sections.About);
-          }}
-          className="text-theme-background text-lg rounded-2xl bg-white text-theme-4 hover:bg-theme-accent font-semibold hover:text-white px-24 py-3 delay-0 hover:px-28 hoverable active:brightness-80 hover:tracking-widest transition-all duration-500 hover:shadow-2xl shadow-white relative"
-        >
-          About me
-        </button>
-      </div>
+   <div className="flex flex-col items-center justify-center min-h-screen w-full relative">
+    <div className="relative flex items-center justify-center w-full h-[50vh]">
+     <div className="absolute inset-0 flex items-center justify-center">
+      <Image
+       id="cover"
+       className="w-52 md:w-72 lg:w-80 object-contain"
+       src={IntroFigure}
+       alt="figure"
+       priority
+       loading="eager"
+      />
+     </div>
+     <div id="text-effect" className="relative mix-blend-difference">
+      <BubbleText
+       className="text-[calc(100vw/6)] font-light text-theme-primary"
+       text="Abhiman"
+      />
+     </div>
     </div>
+
+    <p className="text-2xl mt-10 sm:text-4xl text-white sm:mt-2 text-center relative">
+     Let&apos;s create
+     <span className="text-theme-primary">
+      <i>{` cool `}</i>
+     </span>
+     stuff together
+    </p>
+    <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mt-8 sm:mt-5">
+     <button
+      onClick={() => {
+       setSectionIndex(Sections.Contact);
+      }}
+      className="text-theme-background text-lg rounded-2xl bg-white hover:bg-theme-accent font-semibold hover:text-white px-8 sm:px-16 md:px-24 py-3 delay-0 hover:px-10 sm:hover:px-20 md:hover:px-28 hoverable active:brightness-80 hover:tracking-widest transition-all duration-500 hover:shadow-2xl shadow-white relative"
+     >
+      Contact me
+     </button>
+     <button
+      onClick={() => {
+       setSectionIndex(Sections.About);
+      }}
+      className="text-theme-background text-lg rounded-2xl bg-white hover:bg-theme-accent font-semibold hover:text-white px-8 sm:px-16 md:px-24 py-3 delay-0 hover:px-10 sm:hover:px-20 md:hover:px-28 hoverable active:brightness-80 hover:tracking-widest transition-all duration-500 hover:shadow-2xl shadow-white relative"
+     >
+      About me
+     </button>
+    </div>
+   </div>
   );
 }
 

@@ -49,13 +49,14 @@ export default function Projects() {
    <div className="relative flex flex-col lg:flex-row items-center justify-center">
     <div className="relative border-theme-accent border-[12px] overflow-hidden rounded-3xl">
      <Image
-      priority
-      loading="eager"
+      priority={subsectionIndex === 0} // Only prioritize first image
+      loading={subsectionIndex === 0 ? 'eager' : 'lazy'} // Lazy load non-first images
       width={920}
       height={540}
       src={cover}
       alt={`${title} cover`}
-      className="2xl:w-[920px] xl:w-[720px] lg:w-[540px]"
+      className="w-full 2xl:w-[920px] xl:w-[720px] lg:w-[540px]"
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 60vw" // Responsive sizes
      />
 
      {overlayColors.map((color, index) => (
@@ -89,7 +90,6 @@ export default function Projects() {
      </div>
 
      <div className="flex gap-4">
-
       {/* Add a demo link if available */}
       {PROJECTS_ITEMS[currentProjectItem].demoLink && (
        <Link

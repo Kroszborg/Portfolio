@@ -9,11 +9,33 @@ import { useState, useEffect } from 'react';
 export default function Section() {
  const { sectionIndex, navigationDirection } = useSection();
  const [isLoading, setIsLoading] = useState(false);
+ const variants = {
+  enter: (direction: Direction) => ({
+   opacity: 0,
+   y: direction === 'down' ? 30 : -30, // Smaller shift on mobile
+  }),
+  center: { opacity: 1, y: 0 },
+  exit: (direction: 'up' | 'down') => ({
+   opacity: 0,
+   y: direction === 'down' ? -30 : 30, // Smaller shift on mobile
+  }),
+ };
 
  useEffect(() => {
   setIsLoading(true);
   const timer = setTimeout(() => setIsLoading(false), 300);
   return () => clearTimeout(timer);
+ }, [sectionIndex]);
+
+ useEffect(() => {
+  // Reset scroll position when section changes
+  window.scrollTo(0, 0);
+
+  // Store section's scroll position for potential restoration
+  const sectionElement = document.querySelector('.section-content');
+  if (sectionElement) {
+   sectionElement.scrollTop = 0;
+  }
  }, [sectionIndex]);
 
  return (
@@ -42,7 +64,7 @@ export default function Section() {
       damping: 10,
       stiffness: 100,
      }}
-     className="flex items-center justify-center h-full"
+     className="flex items-center justify-center h-full section-content"
     >
      {SECTIONS[sectionIndex].content}
     </motion.main>
@@ -50,15 +72,3 @@ export default function Section() {
   </div>
  );
 }
-
-const variants = {
- enter: (direction: Direction) => ({
-  opacity: 0,
-  y: direction === 'down' ? 50 : -50,
- }),
- center: { opacity: 1, y: 0 },
- exit: (direction: 'up' | 'down') => ({
-  opacity: 0,
-  y: direction === 'down' ? -50 : 50,
- }),
-};
