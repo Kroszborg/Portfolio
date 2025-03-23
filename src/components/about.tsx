@@ -33,7 +33,7 @@ export default function About() {
  };
 
  return (
-  <div className="relative flex flex-col w-full h-full min-h-screen p-4 sm:p-4 md:p-2 overscroll-none">
+  <div className="relative flex flex-col w-full h-full min-h-screen p-8 sm:p-6 md:p-4 overscroll-none">
    <div className="w-full max-w-4xl mx-auto flex flex-col h-full pt-8 sm:pt-8 md:pt-10 lg:pt-24">
     {/* About Me Section - Always visible */}
     <div className="mb-3 sm:mb-4 flex-shrink-0">
@@ -43,12 +43,6 @@ export default function About() {
        <span className="text-theme-primary font-semibold">Abhiman Panwar</span>,
        a passionate frontend developer specializing in creating intuitive,
        performant web experiences with React, Next.js, and TypeScript.
-      </p>
-
-      <p className="leading-relaxed text-xs sm:text-sm md:text-base lg:text-lg">
-       Currently at <span className="text-theme-primary">WebAlora</span>, I
-       develop websites combining technical excellence with creative
-       problem-solving.
       </p>
      </div>
     </div>
