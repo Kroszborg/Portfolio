@@ -9,20 +9,28 @@ import { ANIMATION_DURATION, WORKS_ITEMS } from '@/lib/constants';
 
 export default function Works() {
  const { subsectionIndex, isTransitioning } = useSection();
- const [currentWorkItem, setCurrentWorkItem] = useState(subsectionIndex);
+ const [currentWorkItem, setCurrentWorkItem] = useState(0); // Start at first item
 
- const { cover, title, subject, description, link, techStack } =
-  WORKS_ITEMS[currentWorkItem];
-
+ // Update when subsectionIndex changes with animation delay
  useEffect(() => {
+  // This makes sure we respond to subsection changes
   const timeout = setTimeout(() => {
-   setCurrentWorkItem(subsectionIndex);
+   // Ensure we get a valid index
+   const safeIndex = Math.min(
+    Math.max(0, subsectionIndex),
+    WORKS_ITEMS.length - 1
+   );
+   setCurrentWorkItem(safeIndex);
   }, ANIMATION_DURATION.MEDIUM * 1000);
 
   return () => {
    clearTimeout(timeout);
   };
- }, [subsectionIndex, currentWorkItem]);
+ }, [subsectionIndex]);
+
+ // Safely get current work item
+ const { cover, title, subject, description, link, techStack } =
+  WORKS_ITEMS[currentWorkItem];
 
  const overlayVariants = (delay: number) => ({
   initial: { width: '0%', originX: 0 },
@@ -54,12 +62,12 @@ export default function Works() {
       height={540}
       src={cover}
       alt={`${title} cover`}
-      className="w-full min-w-[280px] 2xl:w-[920px] xl:w-[720px] lg:w-[540px]"
+      className="w-full min-w-[280px] 2xl:w-[920px] xl:w-[720px] lg:w-[540px] md:max-h-[540px] max-h-[360px] object-contain"
      />
 
      {overlayColors.map((color, index) => (
       <motion.div
-       key={`image-overlay-${subsectionIndex}-${index}`}
+       key={`image-overlay-${currentWorkItem}-${index}`}
        initial="initial"
        animate="animate"
        custom={index * 0.2}
@@ -104,7 +112,7 @@ export default function Works() {
      <div className="absolute inset-0 h-full rounded-3xl mt-1 lg:mt-0 lg:overflow-hidden z-10">
       {overlayColors.map((color, index) => (
        <motion.div
-        key={`info-overlay-${subsectionIndex}-${index}`}
+        key={`info-overlay-${currentWorkItem}-${index}`}
         initial="initial"
         animate="animate"
         custom={index * 0.1}

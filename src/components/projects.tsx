@@ -9,21 +9,35 @@ import { ANIMATION_DURATION, PROJECTS_ITEMS } from '@/lib/constants';
 import { ExternalLink } from 'lucide-react';
 
 export default function Projects() {
- const { subsectionIndex, isTransitioning } = useSection();
- const [currentProjectItem, setCurrentProjectItem] = useState(subsectionIndex);
+ const { subsectionIndex, setSubsectionIndex, isTransitioning } = useSection();
+ const [currentProjectItem, setCurrentProjectItem] = useState(0);
 
- const { cover, title, subject, description, techStack } =
-  PROJECTS_ITEMS[currentProjectItem];
-
+ // Reset to first project when component mounts
  useEffect(() => {
+  setSubsectionIndex(0);
+  setCurrentProjectItem(0);
+ }, []);
+
+ // Update currentProjectItem when subsectionIndex changes
+ useEffect(() => {
+  // This makes sure we respond to subsection changes with animation
   const timeout = setTimeout(() => {
-   setCurrentProjectItem(subsectionIndex);
+   // Make sure the index is valid
+   const safeIndex = Math.min(
+    Math.max(0, subsectionIndex),
+    PROJECTS_ITEMS.length - 1
+   );
+   setCurrentProjectItem(safeIndex);
   }, ANIMATION_DURATION.MEDIUM * 1000);
 
   return () => {
    clearTimeout(timeout);
   };
- }, [subsectionIndex, currentProjectItem]);
+ }, [subsectionIndex]);
+
+ // Safely get current project item
+ const { cover, title, subject, description, demoLink, techStack } =
+  PROJECTS_ITEMS[currentProjectItem];
 
  const overlayVariants = (delay: number) => ({
   initial: { width: '0%', originX: 0 },
@@ -49,14 +63,14 @@ export default function Projects() {
    <div className="relative flex flex-col lg:flex-row items-center justify-center">
     <div className="relative border-theme-accent border-[12px] overflow-hidden rounded-3xl">
      <Image
-      priority={subsectionIndex === 0} // Only prioritize first image
-      loading={subsectionIndex === 0 ? 'eager' : 'lazy'} // Lazy load non-first images
+      priority
+      loading="eager"
       width={920}
       height={540}
       src={cover}
       alt={`${title} cover`}
-      className="w-full 2xl:w-[920px] xl:w-[720px] lg:w-[540px]"
-      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 60vw" // Responsive sizes
+      className="w-full 2xl:w-[920px] xl:w-[720px] lg:w-[540px] md:max-h-[540px] max-h-[360px] object-contain"
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 60vw"
      />
 
      {overlayColors.map((color, index) => (
@@ -77,7 +91,9 @@ export default function Projects() {
       {subject}
      </h4>
      <h3 className="text-2xl font-bold text-white mb-2">{title}</h3>
-     <p className="h-20 text-white mb-8 font-semibold">{description}</p>
+     <p className="h-auto sm:h-20 text-white mb-8 font-semibold">
+      {description}
+     </p>
      <div className="flex flex-wrap gap-2 mb-4 lg:mb-8">
       {techStack.map((tech, index) => (
        <span
@@ -90,10 +106,9 @@ export default function Projects() {
      </div>
 
      <div className="flex gap-4">
-      {/* Add a demo link if available */}
-      {PROJECTS_ITEMS[currentProjectItem].demoLink && (
+      {demoLink && (
        <Link
-        href={PROJECTS_ITEMS[currentProjectItem].demoLink}
+        href={demoLink}
         target="_blank"
         rel="noopener noreferrer"
         className={`flex items-center justify-center gap-2 text-center border border-theme-primary hoverable transition-all delay-0 hover:tracking-widest font-bold text-theme-primary text-sm px-6 py-2 rounded-xl ${

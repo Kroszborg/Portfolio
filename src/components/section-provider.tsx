@@ -35,6 +35,8 @@ export const SectionProvider = ({
   useState<Direction>('down');
  const [touchStartY, setTouchStartY] = useState<number | null>(null);
  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+ const [touchMoveY, setTouchMoveY] = useState<number | null>(null);
+ 
 
  const delayTransition = useCallback(() => {
   return new Promise<void>((resolve) => {
@@ -181,15 +183,6 @@ export const SectionProvider = ({
  );
 
 
- const handleNavigation = useCallback(
-  (newIndex: number) => {
-   setNavigationDirection(newIndex > sectionIndex ? 'down' : 'up');
-   setSectionIndex(newIndex);
-   setSubsectionIndex(0);
-  },
-  [sectionIndex]
- );
-
  useEffect(() => {
   if (matchMedia('(pointer: fine)').matches) {
    window.addEventListener('wheel', handleScroll, { passive: false });
@@ -197,6 +190,7 @@ export const SectionProvider = ({
   } else {
    const handleTouchStart = (event: TouchEvent) => {
     setTouchStartY(event.touches[0].clientY);
+    setTouchStartX(event.touches[0].clientX);
    };
 
    window.addEventListener('touchstart', handleTouchStart);
@@ -224,8 +218,59 @@ export const SectionProvider = ({
  }, [isTransitioning]);
 
  useEffect(() => {
+  // Only on touch devices
+  if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+   const handleTouchStart = (e: TouchEvent) => {
+    setTouchStartY(e.touches[0].clientY);
+    setTouchStartX(e.touches[0].clientX);
+   };
+
+   const handleTouchMove = (e: TouchEvent) => {
+    setTouchMoveY(e.touches[0].clientY);
+
+    // Prevent native scrolling
+    if (touchStartY !== null) {
+     const diff = touchStartY - e.touches[0].clientY;
+     if (Math.abs(diff) > 10) {
+      e.preventDefault();
+     }
+    }
+   };
+
+   const handleTouchEnd = () => {
+    if (touchStartY !== null && touchMoveY !== null) {
+     const diff = touchStartY - touchMoveY;
+
+     // Only trigger if swipe is significant
+     if (Math.abs(diff) > 50) {
+      const direction = diff > 0 ? 'down' : 'up';
+      updateCurrentSection(direction);
+     }
+    }
+
+    setTouchStartY(null);
+    setTouchStartX(null);
+    setTouchMoveY(null);
+   };
+
+   document.addEventListener('touchstart', handleTouchStart, {
+    passive: false,
+   });
+   document.addEventListener('touchmove', handleTouchMove, { passive: false });
+   document.addEventListener('touchend', handleTouchEnd, { passive: false });
+
+   return () => {
+    document.removeEventListener('touchstart', handleTouchStart);
+    document.removeEventListener('touchmove', handleTouchMove);
+    document.removeEventListener('touchend', handleTouchEnd);
+   };
+  }
+ }, [touchStartY, touchMoveY, updateCurrentSection]);
+
+ useEffect(() => {
   const handleTouchStart = (event: TouchEvent) => {
    setTouchStartY(event.touches[0].clientY);
+   setTouchStartX(event.touches[0].clientX);
   };
 
   if (matchMedia('(pointer: fine)').matches) {
@@ -241,34 +286,33 @@ export const SectionProvider = ({
   }
  }, [handleScroll, handleTouchEnd]);
 
+ const handleNavigation = useCallback(
+  (newIndex: number) => {
+   // Set direction first
+   setNavigationDirection(newIndex > sectionIndex ? 'down' : 'up');
+
+   // Set the section index
+   setSectionIndex(newIndex);
+
+   // No need to reset subsectionIndex here as the components will handle it themselves
+  },
+  [sectionIndex]
+ );
+
+ // Then in the component transitions, make sure it's working:
  useEffect(() => {
-  if (typeof window !== 'undefined' && 'IntersectionObserver' in window) {
-   const sections = document.querySelectorAll('.section-content');
-
-   const observer = new IntersectionObserver(
-    (entries) => {
-     entries.forEach((entry) => {
-      if (entry.isIntersecting && !isTransitioning) {
-       // Get section index from data attribute or other identifier
-       // Update active section if needed
-      }
-     });
-    },
-    {
-     threshold: 0.7, // 70% of the section must be visible
-    }
-   );
-
-   sections.forEach((section) => {
-    observer.observe(section);
-   });
-
-   return () => {
-    sections.forEach((section) => {
-     observer.unobserve(section);
-    });
-   };
+  if (isTransitioning) {
+   // Lock body scroll when transitioning
+   document.body.classList.add('prevent-scroll');
+  } else {
+   // Unlock when done
+   document.body.classList.remove('prevent-scroll');
   }
+
+  return () => {
+   // Cleanup on unmount
+   document.body.classList.remove('prevent-scroll');
+  };
  }, [isTransitioning]);
 
  useEffect(() => {

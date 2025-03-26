@@ -1,19 +1,49 @@
+'use client';
+
 import { SectionProvider } from '@/components/section-provider';
 import Section from '@/components/section';
 import Frame from '@/components/frame';
-import { Metadata } from 'next';
 import Cursor from '@/components/ui/cursor';
 import { EnhancedOverlay } from '@/components/EnhancedOverlay';
 import ErrorBoundary from '@/components/error-boundary';
-
+import EnhancedNavigation from '@/components/enhanced-navigation';
+import MobileBottomNav from '@/components/mobile-bottom-nav';
+import { useEffect, useState } from 'react';
 
 export default function Page() {
+ const [isMobile, setIsMobile] = useState(false);
+
+ // Detect mobile devices
+ useEffect(() => {
+  const checkMobile = () => {
+   const mobile =
+    window.innerWidth < 768 ||
+    'ontouchstart' in window ||
+    navigator.maxTouchPoints > 0;
+   setIsMobile(mobile);
+
+   // Set viewport height fix for iOS
+   const vh = window.innerHeight * 0.01;
+   document.documentElement.style.setProperty('--vh', `${vh}px`);
+  };
+
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
+  window.addEventListener('orientationchange', checkMobile);
+
+  return () => {
+   window.removeEventListener('resize', checkMobile);
+   window.removeEventListener('orientationchange', checkMobile);
+  };
+ }, []);
+
  return (
   <main
    id="main-content"
    className="h-full touch-none w-full relative overflow-hidden overscroll-none"
    style={{
     WebkitOverflowScrolling: 'auto',
+    height: 'calc(var(--vh, 1vh) * 100)',
    }}
    aria-label="Abhiman Panwar's Portfolio"
   >
@@ -22,40 +52,11 @@ export default function Page() {
      <Frame />
      <Section />
      <EnhancedOverlay />
-     <Cursor />
+     {!isMobile && <Cursor />}
+     <EnhancedNavigation />
+     <MobileBottomNav />
     </SectionProvider>
    </ErrorBoundary>
   </main>
  );
 }
-
-export const metadata: Metadata = {
- metadataBase: new URL(
-  process.env.NEXT_PUBLIC_WEBSITE_DOMAIN || 'https://example.com'
- ),
- title: 'Abhiman Panwar | Portfolio',
- description:
-  "Learn about Abhiman Panwar's journey in web development and design, explore his projects where he shares insights and experiences from his work.",
- openGraph: {
-  title: 'Abhiman Panwar | Portfolio',
-  description:
-   "Learn about Abhiman Panwar's journey in web development and design, explore his projects where he shares insights and experiences from his work.",
-  images: [
-   {
-    url: '/thumbnail.png',
-    width: 1200,
-    height: 630,
-    alt: 'Abhiman Panwar Portfolio Thumbnail',
-   },
-  ],
-  locale: 'en_IND',
-  type: 'website',
- },
- twitter: {
-  card: 'summary_large_image',
-  title: 'Abhiman Panwar | Portfolio',
-  description:
-   "Learn about Abhiman Panwar's journey in web development and design, explore his projects where he shares insights and experiences from his work.",
-  images: ['/thumbnail.png'],
- },
-};

@@ -1,6 +1,6 @@
 'use client';
 
-import IntroFigure from '@/assets/images/abhiman.png';
+import IntroFigure from '@/assets/images/abhiman.webp';
 import { useSection } from '@/lib/hooks';
 import { Sections } from '@/lib/types';
 import Image from 'next/image';
@@ -35,32 +35,56 @@ const glitchConfig = {
 
 export default function Home() {
   const { setSectionIndex } = useSection();
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [, setIsLoaded] = useState(false);
 
-  useEffect(() => {
-    const loadGlitch = async () => {
-      const { PowerGlitch } = await import('powerglitch');
-      PowerGlitch.glitch('#cover', glitchConfig);
-      PowerGlitch.glitch('#text-effect', {
-        ...glitchConfig,
-        timing: {
-          duration: 10000,
-        },
-        shake: {
-          velocity: 10,
-          amplitudeX: 0.1,
-          amplitudeY: 0.1,
-        },
-      });
-    };
+  
+useEffect(() => {
+ const loadGlitch = async () => {
+  const { PowerGlitch } = await import('powerglitch');
 
-    loadGlitch();
-    setIsLoaded(true);
-  }, []);
+  // Check if mobile
+  const isMobileDevice = window.innerWidth < 768;
 
-  if (!isLoaded) {
-    return null; // Or a loading spinner
-  }
+  // Create optimized config for mobile
+  const optimizedConfig = {
+   ...glitchConfig,
+   ...(isMobileDevice
+    ? {
+       shake: {
+        velocity: 5, // Reduced for mobile
+        amplitudeX: 0.1,
+        amplitudeY: 0.1,
+       },
+       slice: {
+        count: 3, // Fewer slices for mobile
+        velocity: 5,
+        minHeight: 0.02,
+        maxHeight: 0.1,
+       },
+       timing: {
+        duration: 7000, // Slightly shorter duration on mobile
+       },
+      }
+    : {}),
+  };
+
+  PowerGlitch.glitch('#cover', optimizedConfig);
+  PowerGlitch.glitch('#text-effect', {
+   ...optimizedConfig,
+   timing: {
+    duration: isMobileDevice ? 8000 : 10000,
+   },
+   shake: {
+    velocity: isMobileDevice ? 7 : 10,
+    amplitudeX: 0.1,
+    amplitudeY: 0.1,
+   },
+  });
+ };
+
+ loadGlitch();
+ setIsLoaded(true);
+}, []);
 
   return (
    <div className="flex flex-col items-center justify-center min-h-screen w-full relative">

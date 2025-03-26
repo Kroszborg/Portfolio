@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import { Metadata } from 'next';
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const roboto = Roboto({
@@ -11,6 +12,37 @@ const roboto = Roboto({
  subsets: ['latin'],
  variable: '--font-roboto',
 });
+
+export const metadata: Metadata = {
+ metadataBase: new URL(
+  process.env.NEXT_PUBLIC_WEBSITE_DOMAIN || 'https://example.com'
+ ),
+ title: 'Abhiman Panwar | Portfolio',
+ description:
+  "Learn about Abhiman Panwar's journey in web development and design, explore his projects where he shares insights and experiences from his work.",
+ openGraph: {
+  title: 'Abhiman Panwar | Portfolio',
+  description:
+   "Learn about Abhiman Panwar's journey in web development and design, explore his projects where he shares insights and experiences from his work.",
+  images: [
+   {
+    url: '/thumbnail.png',
+    width: 1200,
+    height: 630,
+    alt: 'Abhiman Panwar Portfolio Thumbnail',
+   },
+  ],
+  locale: 'en_IND',
+  type: 'website',
+ },
+ twitter: {
+  card: 'summary_large_image',
+  title: 'Abhiman Panwar | Portfolio',
+  description:
+   "Learn about Abhiman Panwar's journey in web development and design, explore his projects where he shares insights and experiences from his work.",
+  images: ['/thumbnail.png'],
+ },
+};
 
 export default function RootLayout({
  children,
