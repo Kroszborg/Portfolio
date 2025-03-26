@@ -108,25 +108,33 @@ export default function EnhancedNavigation() {
   ]
  );
 
+ // Get the maximum number of subsections for the current section
+ const getMaxSubsectionsForCurrentSection = useCallback(() => {
+  if (sectionIndex === Sections.Works) {
+   return WORK_SUBSECTIONS;
+  } else if (sectionIndex === Sections.Projects) {
+   return PROJECT_SUBSECTIONS;
+  }
+  return 0;
+ }, [sectionIndex]);
+
  // Handle next subsection button click
  const handleNextSubsection = useCallback(() => {
-  const maxSubsections =
-   sectionIndex === Sections.Works
-    ? WORK_SUBSECTIONS
-    : sectionIndex === Sections.Projects
-    ? PROJECT_SUBSECTIONS
-    : 0;
+  const maxSubsections = getMaxSubsectionsForCurrentSection();
 
   if (subsectionIndex < maxSubsections - 1) {
-   // Directly set to the next subsection
    setSubsectionIndex(subsectionIndex + 1);
   }
- }, [sectionIndex, subsectionIndex, setSubsectionIndex]);
+ }, [
+  sectionIndex,
+  subsectionIndex,
+  setSubsectionIndex,
+  getMaxSubsectionsForCurrentSection,
+ ]);
 
  // Handle previous subsection button click
  const handlePrevSubsection = useCallback(() => {
   if (subsectionIndex > 0) {
-   // Directly set to the previous subsection
    setSubsectionIndex(subsectionIndex - 1);
   }
  }, [subsectionIndex, setSubsectionIndex]);
@@ -144,14 +152,6 @@ export default function EnhancedNavigation() {
      <span className="mr-2 opacity-0 text-theme-primary text-sm font-medium group-hover:opacity-100 transition-opacity whitespace-nowrap">
       {section.title}
      </span>
-     <div
-      className={`h-2 rounded-full transition-all duration-300 
-                ${
-                 sectionIndex === section.index
-                  ? 'w-8 bg-theme-primary'
-                  : 'w-2 bg-theme-primary opacity-50 group-hover:opacity-75'
-                }`}
-     />
     </button>
    ))}
   </div>
@@ -164,8 +164,7 @@ export default function EnhancedNavigation() {
 
   if (!isWorkOrProjects) return null;
 
-  const maxSubsections =
-   sectionIndex === Sections.Works ? WORK_SUBSECTIONS : PROJECT_SUBSECTIONS;
+  const maxSubsections = getMaxSubsectionsForCurrentSection();
 
   if (maxSubsections <= 1) return null;
 
@@ -191,7 +190,6 @@ export default function EnhancedNavigation() {
       <button
        key={i}
        onClick={() => {
-        // Directly set the subsection index
         setSubsectionIndex(i);
        }}
        className={`rounded-full transition-all ${

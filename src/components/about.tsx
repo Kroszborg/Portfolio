@@ -8,11 +8,13 @@ import { Code, Book, Heart, Compass, Terminal } from 'lucide-react';
 export default function About() {
  const [activeTab, setActiveTab] = useState('skills');
  const [viewportHeight, setViewportHeight] = useState(0);
+ const [isMobile, setIsMobile] = useState(false);
 
  // Update viewport height on resize to handle mobile browsers properly
  useEffect(() => {
   const updateHeight = () => {
    setViewportHeight(window.innerHeight);
+   setIsMobile(window.innerWidth < 768);
   };
 
   updateHeight();
@@ -33,12 +35,15 @@ export default function About() {
  };
 
  return (
-  <div className="relative flex flex-col w-full h-full min-h-screen p-8 sm:p-6 md:p-4 overscroll-none">
-   <div className="w-full max-w-4xl mx-auto flex flex-col h-full pt-8 sm:pt-8 md:pt-10 lg:pt-24">
+  <div className="relative flex flex-col w-full h-full max-w-4xl mx-auto px-5 sm:px-6 md:px-8 py-6 md:py-8">
+   <div className="w-full flex flex-col h-full">
     {/* About Me Section - Always visible */}
-    <div className="mb-3 sm:mb-4 flex-shrink-0">
-     <div className="text-white space-y-1">
-      <p className="leading-relaxed text-xs sm:text-sm md:text-base lg:text-lg">
+    <div className="mb-6 md:mb-8">
+     <div className="text-white space-y-2">
+      <h2 className="text-2xl md:text-3xl font-bold text-theme-primary mb-3">
+       About Me
+      </h2>
+      <p className="text-base md:text-lg leading-relaxed">
        I&apos;m{' '}
        <span className="text-theme-primary font-semibold">Abhiman Panwar</span>,
        a passionate frontend developer specializing in creating intuitive,
@@ -48,50 +53,48 @@ export default function About() {
     </div>
 
     {/* Tab Navigation - Fixed on smaller screens */}
-    <div className="border-b border-theme-accent border-opacity-30 mb-3 sticky top-0 bg-theme-background z-10 -mx-4 px-2 sm:-mx-6 sm:px-6 md:-mx-8 md:px-8 py-1 flex-shrink-0">
-     <div className="tab-navigation flex justify-between overflow-x-auto no-scrollbar">
+    <div className="border-b border-theme-accent border-opacity-30 mb-5 sticky top-0 bg-theme-background z-10 py-2 flex-shrink-0">
+     <div className="tab-navigation flex justify-between overflow-x-auto no-scrollbar max-w-2xl mx-auto">
       {[
        {
         id: 'skills',
         label: 'Skills',
-        icon: <Terminal className="h-2.5 w-2.5 sm:h-4 sm:w-4" />,
+        icon: <Terminal className="h-3 w-3 sm:h-4 sm:w-4" />,
        },
        {
         id: 'journey',
         label: 'Journey',
-        icon: <Compass className="h-2.5 w-2.5 sm:h-4 sm:w-4" />,
+        icon: <Compass className="h-3 w-3 sm:h-4 sm:w-4" />,
        },
        {
         id: 'education',
         label: 'Education',
-        icon: <Book className="h-2.5 w-2.5 sm:h-4 sm:w-4" />,
+        icon: <Book className="h-3 w-3 sm:h-4 sm:w-4" />,
        },
        {
         id: 'values',
         label: 'Values',
-        icon: <Heart className="h-2.5 w-2.5 sm:h-4 sm:w-4" />,
+        icon: <Heart className="h-3 w-3 sm:h-4 sm:w-4" />,
        },
        {
         id: 'code',
         label: 'Code',
-        icon: <Code className="h-2.5 w-2.5 sm:h-4 sm:w-4" />,
+        icon: <Code className="h-3 w-3 sm:h-4 sm:w-4" />,
        },
       ].map((tab) => (
        <button
         key={tab.id}
         onClick={() => setActiveTab(tab.id)}
-        className={`tab-item flex items-center gap-0.5 px-1.5 sm:px-3 py-1 sm:py-2 text-[10px] sm:text-xs md:text-sm whitespace-nowrap transition-all duration-200 relative ${
+        className={`tab-item flex items-center gap-1 px-3 py-2 text-xs sm:text-sm md:text-base whitespace-nowrap transition-all duration-200 relative ${
          activeTab === tab.id
           ? 'text-theme-primary font-medium'
           : 'text-theme-secondary hover:text-theme-primary'
         }`}
        >
-        <span className="flex items-center justify-center w-3.5 h-3.5 sm:w-5 sm:h-5">
+        <span className="flex items-center justify-center w-5 h-5">
          {tab.icon}
         </span>
-        <span className="sm:inline">
-         {tab.id === 'code' ? 'Code' : tab.label}
-        </span>
+        <span className="hidden sm:inline">{tab.label}</span>
         {activeTab === tab.id && (
          <motion.div
           className="absolute bottom-0 left-0 right-0 h-0.5 bg-theme-primary"
@@ -106,11 +109,11 @@ export default function About() {
 
     {/* Tab Content - Scrollable area that takes remaining height */}
     <div
-     className="flex-grow overflow-y-auto custom-scrollbar pr-1 -mr-1"
+     className="flex-grow overflow-y-auto custom-scrollbar pr-1 -mr-1 px-1 md:px-2"
      style={{
       maxHeight: viewportHeight
-       ? `calc(${viewportHeight}px - 180px)`
-       : 'calc(100vh - 180px)',
+       ? `calc(${viewportHeight}px - ${isMobile ? '220px' : '250px'})`
+       : 'calc(100vh - 250px)',
       scrollbarGutter: 'stable',
      }}
     >
@@ -121,24 +124,24 @@ export default function About() {
         key="skills"
         {...fadeAnimation}
         transition={{ duration: 0.3 }}
-        className="space-y-2 pb-4"
+        className="space-y-4 pb-6"
        >
         {SKILLS.map((skillCategory, index) => (
          <div
           key={index}
-          className="bg-theme-accent bg-opacity-20 p-2 rounded-lg border border-theme-accent border-opacity-20"
+          className="bg-theme-accent bg-opacity-20 p-4 rounded-lg border border-theme-accent border-opacity-20"
          >
-          <h3 className="text-xs sm:text-sm md:text-base lg:text-lg font-semibold text-theme-primary mb-1 flex items-center">
+          <h3 className="text-base sm:text-lg md:text-xl font-semibold text-theme-primary mb-3 flex items-center">
            {skillCategory.category}
-           <span className="ml-2 text-2xs bg-theme-accent bg-opacity-30 text-theme-secondary px-1.5 py-0.5 rounded-full">
+           <span className="ml-2 text-xs bg-theme-accent bg-opacity-30 text-theme-secondary px-2 py-1 rounded-full">
             {skillCategory.items.length}
            </span>
           </h3>
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-2">
            {skillCategory.items.map((skill, i) => (
             <span
              key={i}
-             className="bg-theme-background px-1.5 py-0.5 rounded-full text-theme-primary text-2xs sm:text-xs md:text-sm"
+             className="bg-theme-background px-3 py-1 rounded-full text-theme-primary text-xs sm:text-sm"
             >
              {skill}
             </span>
@@ -155,9 +158,9 @@ export default function About() {
         key="journey"
         {...fadeAnimation}
         transition={{ duration: 0.3 }}
-        className="space-y-2 pb-4"
+        className="space-y-4 pb-6"
        >
-        <div className="relative border-l-2 border-theme-accent pl-3 py-1 ml-1">
+        <div className="relative border-l-2 border-theme-accent pl-5 py-2 ml-2">
          {[
           { year: '2025', title: 'WebAlora', description: 'Website Developer' },
           {
@@ -176,16 +179,16 @@ export default function About() {
            description: 'IT, Manipal University',
           },
          ].map((item, index) => (
-          <div key={index} className="mb-3 last:mb-0 relative">
-           <div className="absolute -left-[17px] mt-1 h-2.5 w-2.5 rounded-full bg-theme-primary border-2 border-theme-accent"></div>
+          <div key={index} className="mb-6 last:mb-0 relative">
+           <div className="absolute -left-[22px] mt-1 h-4 w-4 rounded-full bg-theme-primary border-2 border-theme-accent"></div>
            <div className="flex flex-col">
-            <div className="text-2xs sm:text-xs md:text-sm font-medium text-theme-secondary">
+            <div className="text-sm sm:text-base font-medium text-theme-secondary">
              {item.year}
             </div>
-            <div className="text-xs sm:text-sm md:text-base lg:text-lg font-bold text-theme-primary">
+            <div className="text-base sm:text-lg md:text-xl font-bold text-theme-primary mt-1">
              {item.title}
             </div>
-            <div className="text-white text-2xs sm:text-xs md:text-sm">
+            <div className="text-white text-sm sm:text-base mt-1">
              {item.description}
             </div>
            </div>
@@ -201,24 +204,24 @@ export default function About() {
         key="education"
         {...fadeAnimation}
         transition={{ duration: 0.3 }}
-        className="bg-theme-accent bg-opacity-20 p-3 rounded-lg pb-3"
+        className="bg-theme-accent bg-opacity-20 p-5 rounded-lg pb-5"
        >
-        <div className="flex items-start gap-3">
-         <div className="w-10 h-10 rounded-lg bg-theme-accent bg-opacity-30 flex items-center justify-center flex-shrink-0">
-          <Book className="h-5 w-5 text-theme-primary" />
+        <div className="flex items-start gap-4">
+         <div className="w-12 h-12 rounded-lg bg-theme-accent bg-opacity-30 flex items-center justify-center flex-shrink-0">
+          <Book className="h-6 w-6 text-theme-primary" />
          </div>
          <div>
-          <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-bold text-theme-primary">
+          <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-theme-primary">
            B.Tech in Information Technology
           </h3>
-          <p className="text-theme-secondary text-2xs sm:text-xs md:text-sm">
+          <p className="text-theme-secondary text-xs sm:text-sm mt-1">
            Manipal University Jaipur, 2023-2027
           </p>
-          <div className="mt-2 space-y-1">
-           <p className="text-white text-2xs sm:text-xs md:text-sm">
+          <div className="mt-4 space-y-2">
+           <p className="text-white text-sm sm:text-base">
             • Focusing on web technologies and software engineering
            </p>
-           <p className="text-white text-2xs sm:text-xs md:text-sm">
+           <p className="text-white text-sm sm:text-base">
             • Coursework: Data Structures, Web Development, UI/UX
            </p>
           </div>
@@ -233,45 +236,43 @@ export default function About() {
         key="values"
         {...fadeAnimation}
         transition={{ duration: 0.3 }}
-        className="grid grid-cols-1 sm:grid-cols-2 gap-2 pb-4"
+        className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-6"
        >
         {[
          {
           title: 'Clean Code',
           description: 'Writing maintainable, readable code',
-          icon: <Code className="h-4 w-4" />,
+          icon: <Code className="h-5 w-5" />,
          },
          {
           title: 'User-Centered Design',
           description: 'Interfaces that prioritize user needs',
-          icon: <Heart className="h-4 w-4" />,
+          icon: <Heart className="h-5 w-5" />,
          },
          {
           title: 'Continuous Learning',
           description: 'Always exploring new technologies',
-          icon: <Book className="h-4 w-4" />,
+          icon: <Book className="h-5 w-5" />,
          },
          {
           title: 'Attention to Detail',
           description: 'Ensuring every pixel is perfect',
-          icon: <Terminal className="h-4 w-4" />,
+          icon: <Terminal className="h-5 w-5" />,
          },
         ].map((value, index) => (
          <div
           key={index}
-          className="bg-theme-accent bg-opacity-20 p-2 rounded-lg border border-theme-accent border-opacity-10"
+          className="bg-theme-accent bg-opacity-20 p-4 rounded-lg border border-theme-accent border-opacity-10"
          >
-          <div className="flex items-center gap-2 mb-1">
-           <div className="w-6 h-6 rounded-lg bg-theme-accent bg-opacity-30 flex items-center justify-center text-theme-primary">
+          <div className="flex items-center gap-3 mb-2">
+           <div className="w-8 h-8 rounded-lg bg-theme-accent bg-opacity-30 flex items-center justify-center text-theme-primary">
             {value.icon}
            </div>
-           <h3 className="text-xs sm:text-sm md:text-base font-semibold text-theme-primary">
+           <h3 className="text-base sm:text-lg md:text-xl font-semibold text-theme-primary">
             {value.title}
            </h3>
           </div>
-          <p className="text-white text-2xs sm:text-xs md:text-sm">
-           {value.description}
-          </p>
+          <p className="text-white text-sm sm:text-base">{value.description}</p>
          </div>
         ))}
        </motion.div>
@@ -283,35 +284,35 @@ export default function About() {
         key="code"
         {...fadeAnimation}
         transition={{ duration: 0.3 }}
-        className="bg-theme-accent bg-opacity-20 p-2 sm:p-3 rounded-lg pb-3"
+        className="bg-theme-accent bg-opacity-20 p-5 rounded-lg pb-5"
        >
-        <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-theme-primary mb-1.5">
+        <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-theme-primary mb-3">
          My Coding Philosophy
         </h3>
-        <div className="space-y-2 text-white text-2xs sm:text-xs md:text-sm">
+        <div className="space-y-4 text-white text-sm sm:text-base">
          <p>
           I believe that code should be not just functional but beautiful. My
           approach is guided by these principles:
          </p>
 
-         <div className="pl-2 border-l-2 border-theme-accent py-1.5 bg-theme-accent bg-opacity-10 rounded-r-lg">
+         <div className="pl-4 border-l-3 border-theme-accent py-3 bg-theme-accent bg-opacity-10 rounded-r-lg">
           <p className="italic text-theme-secondary">
            &quot;Simplicity is the ultimate sophistication.&quot;
           </p>
          </div>
 
-         <div className="grid grid-cols-2 gap-1.5 mt-1.5">
-          <div className="bg-theme-accent bg-opacity-10 p-1.5 rounded-lg">
-           <p className="text-theme-primary font-semibold text-2xs">
+         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+          <div className="bg-theme-accent bg-opacity-10 p-4 rounded-lg">
+           <p className="text-theme-primary font-semibold mb-2">
             Component-based
            </p>
-           <p className="text-2xs">Building modular, reusable pieces</p>
+           <p>Building modular, reusable pieces</p>
           </div>
-          <div className="bg-theme-accent bg-opacity-10 p-1.5 rounded-lg">
-           <p className="text-theme-primary font-semibold text-2xs">
+          <div className="bg-theme-accent bg-opacity-10 p-4 rounded-lg">
+           <p className="text-theme-primary font-semibold mb-2">
             Strong typing
            </p>
-           <p className="text-2xs">Using TypeScript for better quality</p>
+           <p>Using TypeScript for better quality</p>
           </div>
          </div>
         </div>
@@ -321,7 +322,7 @@ export default function About() {
     </div>
 
     {/* Decorative element - Always at the bottom */}
-    <div className="w-full flex justify-center mt-3 mb-1 flex-shrink-0">
+    <div className="w-full flex justify-center mt-4 mb-2 flex-shrink-0">
      <div className="w-16 h-0.5 bg-theme-primary opacity-50"></div>
     </div>
    </div>

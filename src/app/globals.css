@@ -802,3 +802,79 @@
   background: var(--theme-primary);
   color: var(--theme-background);
 }
+
+/* Add these styles to your globals.css file */
+
+/* Add a class to hide scrollbars completely for specific sections */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+  overflow: hidden;
+  /* Standard */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari and Opera */
+}
+
+/* For fixing mobile viewport issues */
+@media (max-width: 767px) {
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .section-content {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .section-content::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Fix for iOS mobile safari */
+  @supports (-webkit-touch-callout: none) {
+
+    html,
+    body {
+      height: -webkit-fill-available;
+    }
+
+    .min-h-screen {
+      min-height: -webkit-fill-available;
+    }
+  }
+}
+
+/* Add these classes for better scroll management */
+.scroll-lock {
+  overflow: hidden !important;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+.section-container {
+  height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
+  overflow: hidden;
+  position: relative;
+}
+
+.content-container {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}

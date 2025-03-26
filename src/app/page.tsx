@@ -1,7 +1,7 @@
 'use client';
 
 import { SectionProvider } from '@/components/section-provider';
-import Section  from '@/components/section';
+import Section from '@/components/section';
 import Frame from '@/components/frame';
 import Cursor from '@/components/ui/cursor';
 import { EnhancedOverlay } from '@/components/EnhancedOverlay';
@@ -13,7 +13,7 @@ import { useEffect, useState } from 'react';
 export default function Page() {
  const [isMobile, setIsMobile] = useState(false);
 
- // Detect mobile devices
+ // Detect mobile devices and handle viewport properly
  useEffect(() => {
   const checkMobile = () => {
    const mobile =
@@ -25,6 +25,15 @@ export default function Page() {
    // Set viewport height fix for iOS
    const vh = window.innerHeight * 0.01;
    document.documentElement.style.setProperty('--vh', `${vh}px`);
+
+   // Fix mobile scrollbar issues
+   if (mobile) {
+    document.documentElement.classList.add('hide-scrollbar');
+    document.body.classList.add('hide-scrollbar');
+   } else {
+    document.documentElement.classList.remove('hide-scrollbar');
+    document.body.classList.remove('hide-scrollbar');
+   }
   };
 
   checkMobile();
@@ -34,13 +43,17 @@ export default function Page() {
   return () => {
    window.removeEventListener('resize', checkMobile);
    window.removeEventListener('orientationchange', checkMobile);
+
+   // Clean up classes
+   document.documentElement.classList.remove('hide-scrollbar');
+   document.body.classList.remove('hide-scrollbar');
   };
  }, []);
 
  return (
   <main
    id="main-content"
-   className="h-full touch-none w-full relative overflow-hidden overscroll-none"
+   className="h-full touch-none w-full relative overflow-hidden overscroll-none hide-scrollbar"
    style={{
     WebkitOverflowScrolling: 'auto',
     height: 'calc(var(--vh, 1vh) * 100)',

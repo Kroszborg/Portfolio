@@ -37,24 +37,27 @@ export const SectionProvider = ({
  const [touchStartX, setTouchStartX] = useState<number | null>(null);
  const [touchMoveY, setTouchMoveY] = useState<number | null>(null);
 
- // Reset subsection index when changing sections
- useEffect(() => {
-  // Reset subsection when changing main sections - except when navigating
-  // from Works to Projects or vice versa, where we handle transitions specially
-  if (sectionIndex !== Sections.Works && sectionIndex !== Sections.Projects) {
-   setSubsectionIndex(0);
-  }
+ // Safely update subsection index (within valid range)
+ const safeSetSubsectionIndex = useCallback(
+  (newIndex: number) => {
+   // Determine max subsections for current section
+   let maxSubsections = 0;
+   if (sectionIndex === Sections.Works) {
+    maxSubsections = WORK_SUBSECTIONS;
+   } else if (sectionIndex === Sections.Projects) {
+    maxSubsections = PROJECT_SUBSECTIONS;
+   }
 
-  // Ensure Projects section always starts with first project when coming from non-Works sections
-  if (
-   sectionIndex === Sections.Projects &&
-   navigationDirection === 'down' &&
-   ![Sections.Works].includes(sectionIndex - 1)
-  ) {
-   setSubsectionIndex(0);
-  }
- }, [sectionIndex, navigationDirection]);
+   // Ensure index is within valid range
+   const safeIndex = Math.min(Math.max(0, newIndex), maxSubsections - 1);
 
+   // Update the subsection index
+   setSubsectionIndex(safeIndex);
+  },
+  [sectionIndex]
+ );
+
+ // Delay after transitions
  const delayTransition = useCallback(() => {
   return new Promise<void>((resolve) => {
    setTimeout(() => {
@@ -65,6 +68,7 @@ export const SectionProvider = ({
   });
  }, []);
 
+ // Handle section changes
  const handleMainSectionChange = useCallback((direction: Direction) => {
   setSectionIndex((prevIndex) => {
    const newIndex =
@@ -75,6 +79,7 @@ export const SectionProvider = ({
   });
  }, []);
 
+ // Update current section based on navigation direction
  const updateCurrentSection = useCallback(
   async (direction: Direction) => {
    if (isTransitioning) return;
@@ -82,42 +87,37 @@ export const SectionProvider = ({
    setCanScroll(false);
 
    if (sectionIndex === Sections.Works) {
-    setSubsectionIndex((prevSubIndex) => {
-     const newSubIndex =
-      direction === 'down' ? prevSubIndex + 1 : prevSubIndex - 1;
+    const newSubIndex =
+     direction === 'down' ? subsectionIndex + 1 : subsectionIndex - 1;
 
-     if (newSubIndex >= WORK_SUBSECTIONS) {
-      // Move to Projects section - start at first project
-      setSectionIndex(Sections.Projects);
-      return 0; // Always start with first project when moving from Works to Projects
-     } else if (newSubIndex < 0) {
-      // Move to Home section
-      setSubsectionIndex(0);
-      setSectionIndex(Sections.Home);
-      return 0;
-     }
-
-     return newSubIndex;
-    });
+    if (newSubIndex >= WORK_SUBSECTIONS) {
+     // Move to Projects section - always start with first project
+     setSectionIndex(Sections.Projects);
+     setSubsectionIndex(0);
+    } else if (newSubIndex < 0) {
+     // Move to Home section
+     setSectionIndex(Sections.Home);
+     setSubsectionIndex(0);
+    } else {
+     // Stay in Works section, update subsection
+     safeSetSubsectionIndex(newSubIndex);
+    }
    } else if (sectionIndex === Sections.Projects) {
-    setSubsectionIndex((prevSubIndex) => {
-     const newSubIndex =
-      direction === 'down' ? prevSubIndex + 1 : prevSubIndex - 1;
+    const newSubIndex =
+     direction === 'down' ? subsectionIndex + 1 : subsectionIndex - 1;
 
-     if (newSubIndex >= PROJECT_SUBSECTIONS) {
-      // Move to About section
-      setSubsectionIndex(0);
-      setSectionIndex(Sections.About);
-      return 0;
-     } else if (newSubIndex < 0) {
-      // Move to Works section, last subsection
-      setSubsectionIndex(WORK_SUBSECTIONS - 1);
-      setSectionIndex(Sections.Works);
-      return WORK_SUBSECTIONS - 1;
-     }
-
-     return newSubIndex;
-    });
+    if (newSubIndex >= PROJECT_SUBSECTIONS) {
+     // Move to About section
+     setSectionIndex(Sections.About);
+     setSubsectionIndex(0);
+    } else if (newSubIndex < 0) {
+     // Move to Works section, last subsection
+     setSectionIndex(Sections.Works);
+     setSubsectionIndex(WORK_SUBSECTIONS - 1);
+    } else {
+     // Stay in Projects section, update subsection
+     safeSetSubsectionIndex(newSubIndex);
+    }
    } else if (sectionIndex === Sections.About && direction === 'up') {
     // From About to last Project subsection
     setSectionIndex(Sections.Projects);
@@ -138,7 +138,14 @@ export const SectionProvider = ({
 
    await delayTransition();
   },
-  [sectionIndex, isTransitioning, handleMainSectionChange, delayTransition]
+  [
+   sectionIndex,
+   subsectionIndex,
+   safeSetSubsectionIndex,
+   isTransitioning,
+   handleMainSectionChange,
+   delayTransition,
+  ]
  );
 
  // Scroll handler with throttling
@@ -350,7 +357,7 @@ export const SectionProvider = ({
     sectionIndex,
     subsectionIndex,
     setSectionIndex: handleNavigation,
-    setSubsectionIndex,
+    setSubsectionIndex: safeSetSubsectionIndex,
     navigationDirection,
     isTransitioning,
    }}
