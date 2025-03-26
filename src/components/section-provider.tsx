@@ -2,31 +2,29 @@
 
 import React, { createContext, useState, useCallback, useEffect } from 'react';
 import {
- Direction,
- SectionColors,
- SectionContextType,
- Sections,
+  Direction,
+  SectionColors,
+  SectionContextType,
+  Sections,
 } from '@/lib/types';
 import {
- ANIMATION_DURATION,
- SECTION_THEME_MAP,
- SECTIONS,
- WORK_SUBSECTIONS,
- PROJECT_SUBSECTIONS,
+  ANIMATION_DURATION,
+  SECTION_THEME_MAP,
+  SECTIONS,
+  WORK_SUBSECTIONS,
+  PROJECT_SUBSECTIONS,
 } from '@/lib/constants';
 
 export const SectionContext = createContext<SectionContextType | undefined>(
- undefined
+  undefined
 );
 
 const TRANSITION_DURATION = ANIMATION_DURATION.MEDIUM * 3000;
-const SCROLL_TIMEOUT = 800; // Increased timeout for smoother scrolling
+const SCROLL_TIMEOUT = 800;
+const SWIPE_THRESHOLD = 50;
+const TOUCH_BOUNCE_THRESHOLD = 0.3;
 
-export const SectionProvider = ({
- children,
-}: {
- children: React.ReactNode;
-}) => {
+export const SectionProvider = ({ children }: { children: React.ReactNode }) => {
  const [sectionIndex, setSectionIndex] = useState(Sections.Home);
  const [subsectionIndex, setSubsectionIndex] = useState(0);
  const [canScroll, setCanScroll] = useState(true);
@@ -35,40 +33,42 @@ export const SectionProvider = ({
   useState<Direction>('down');
  const [touchStartY, setTouchStartY] = useState<number | null>(null);
  const [touchStartX, setTouchStartX] = useState<number | null>(null);
- const [touchMoveY, setTouchMoveY] = useState<number | null>(null);
+ const [isMobile, setIsMobile] = useState(false);
 
- // Safely update subsection index (within valid range)
+ useEffect(() => {
+  const checkDevice = () => {
+   setIsMobile(window.innerWidth < 768);
+  };
+  checkDevice();
+  window.addEventListener('resize', checkDevice);
+  return () => window.removeEventListener('resize', checkDevice);
+ }, []);
+
  const safeSetSubsectionIndex = useCallback(
   (newIndex: number) => {
-   // Determine max subsections for current section
    let maxSubsections = 0;
    if (sectionIndex === Sections.Works) {
     maxSubsections = WORK_SUBSECTIONS;
    } else if (sectionIndex === Sections.Projects) {
     maxSubsections = PROJECT_SUBSECTIONS;
    }
-
-   // Ensure index is within valid range
    const safeIndex = Math.min(Math.max(0, newIndex), maxSubsections - 1);
-
-   // Update the subsection index
    setSubsectionIndex(safeIndex);
   },
   [sectionIndex]
  );
 
- // Delay after transitions
  const delayTransition = useCallback(() => {
   return new Promise<void>((resolve) => {
+   const duration = isMobile ? TRANSITION_DURATION * 0.7 : TRANSITION_DURATION;
    setTimeout(() => {
     setIsTransitioning(false);
     setCanScroll(true);
     resolve();
-   }, TRANSITION_DURATION);
+   }, duration);
   });
- }, []);
+ }, [isMobile]);
 
- // Handle section changes
  const handleMainSectionChange = useCallback((direction: Direction) => {
   setSectionIndex((prevIndex) => {
    const newIndex =
@@ -79,101 +79,80 @@ export const SectionProvider = ({
   });
  }, []);
 
- // Update current section based on navigation direction
  const updateCurrentSection = useCallback(
   async (direction: Direction) => {
    if (isTransitioning) return;
+
    setIsTransitioning(true);
    setCanScroll(false);
 
-   if (sectionIndex === Sections.Works) {
-    const newSubIndex =
-     direction === 'down' ? subsectionIndex + 1 : subsectionIndex - 1;
-
-    if (newSubIndex >= WORK_SUBSECTIONS) {
-     // Move to Projects section - always start with first project
-     setSectionIndex(Sections.Projects);
-     setSubsectionIndex(0);
-    } else if (newSubIndex < 0) {
-     // Move to Home section
-     setSectionIndex(Sections.Home);
-     setSubsectionIndex(0);
+   const handleTransition = () => {
+    if (sectionIndex === Sections.Works) {
+     const newSubIndex =
+      direction === 'down' ? subsectionIndex + 1 : subsectionIndex - 1;
+     if (newSubIndex >= WORK_SUBSECTIONS) {
+      setSectionIndex(Sections.Projects);
+      setSubsectionIndex(0);
+     } else if (newSubIndex < 0) {
+      setSectionIndex(Sections.Home);
+      setSubsectionIndex(0);
+     } else {
+      safeSetSubsectionIndex(newSubIndex);
+     }
+    } else if (sectionIndex === Sections.Projects) {
+     const newSubIndex =
+      direction === 'down' ? subsectionIndex + 1 : subsectionIndex - 1;
+     if (newSubIndex >= PROJECT_SUBSECTIONS) {
+      setSectionIndex(Sections.About);
+      setSubsectionIndex(0);
+     } else if (newSubIndex < 0) {
+      setSectionIndex(Sections.Works);
+      setSubsectionIndex(WORK_SUBSECTIONS - 1);
+     } else {
+      safeSetSubsectionIndex(newSubIndex);
+     }
     } else {
-     // Stay in Works section, update subsection
-     safeSetSubsectionIndex(newSubIndex);
-    }
-   } else if (sectionIndex === Sections.Projects) {
-    const newSubIndex =
-     direction === 'down' ? subsectionIndex + 1 : subsectionIndex - 1;
-
-    if (newSubIndex >= PROJECT_SUBSECTIONS) {
-     // Move to About section
-     setSectionIndex(Sections.About);
      setSubsectionIndex(0);
-    } else if (newSubIndex < 0) {
-     // Move to Works section, last subsection
-     setSectionIndex(Sections.Works);
-     setSubsectionIndex(WORK_SUBSECTIONS - 1);
-    } else {
-     // Stay in Projects section, update subsection
-     safeSetSubsectionIndex(newSubIndex);
+     handleMainSectionChange(direction);
     }
-   } else if (sectionIndex === Sections.About && direction === 'up') {
-    // From About to last Project subsection
-    setSectionIndex(Sections.Projects);
-    setSubsectionIndex(PROJECT_SUBSECTIONS - 1);
-   } else if (sectionIndex === Sections.About && direction === 'down') {
-    // From About to Experience
-    setSectionIndex(Sections.Experience);
-    setSubsectionIndex(0);
-   } else if (sectionIndex === Sections.Experience && direction === 'up') {
-    // From Experience to About
-    setSectionIndex(Sections.About);
-    setSubsectionIndex(0);
-   } else {
-    // Default section navigation
-    setSubsectionIndex(0);
-    handleMainSectionChange(direction);
-   }
+   };
 
+   handleTransition();
    await delayTransition();
   },
   [
    sectionIndex,
    subsectionIndex,
-   safeSetSubsectionIndex,
    isTransitioning,
+   safeSetSubsectionIndex,
    handleMainSectionChange,
    delayTransition,
   ]
  );
 
- // Scroll handler with throttling
  const handleScroll = useCallback(
   (() => {
    let isThrottled = false;
-   return (event: WheelEvent) => {
-    // Don't handle scroll if it's during zooming or meta keys are pressed
-    if (Math.abs(event.deltaY) < 10 || event.ctrlKey || event.metaKey) {
-     return;
-    }
+   let lastScrollTime = Date.now();
 
+   return (event: WheelEvent) => {
     if (isThrottled || !canScroll || isTransitioning) {
-     // Prevent page scrolling when we're handling section transitions
      event.preventDefault();
      return;
     }
 
-    isThrottled = true;
+    const now = Date.now();
+    if (now - lastScrollTime < SCROLL_TIMEOUT) {
+     event.preventDefault();
+     return;
+    }
 
-    // Determine scroll direction
     const direction = event.deltaY > 0 ? 'down' : 'up';
-
     setNavigationDirection(direction);
     updateCurrentSection(direction);
 
-    // Prevent default scrolling while we're handling the transition
-    event.preventDefault();
+    isThrottled = true;
+    lastScrollTime = now;
 
     setTimeout(() => {
      isThrottled = false;
@@ -183,150 +162,79 @@ export const SectionProvider = ({
   [canScroll, isTransitioning, updateCurrentSection]
  );
 
- const SWIPE_THRESHOLD = 80;
+ useEffect(() => {
+  const handleTouchStart = (e: TouchEvent) => {
+   setTouchStartY(e.touches[0].clientY);
+   setTouchStartX(e.touches[0].clientX);
+  };
 
- const handleTouchEnd = useCallback(
-  (event: TouchEvent) => {
+  const handleTouchEnd = (e: TouchEvent) => {
    if (!canScroll || isTransitioning || touchStartY === null) return;
 
-   const touchEndY = event.changedTouches[0].clientY;
-   const touchEndX = event.changedTouches[0].clientX;
+   const touchEndY = e.changedTouches[0].clientY;
+   const touchEndX = e.changedTouches[0].clientX;
+   const deltaY = touchStartY - touchEndY;
+   const deltaX = touchStartX !== null ? touchStartX - touchEndX : 0;
 
-   const swipeVertical = touchStartY - touchEndY;
-   const swipeHorizontal = touchStartX !== null ? touchStartX - touchEndX : 0;
+   // Ignore diagonal swipes
+   if (Math.abs(deltaY) > Math.abs(deltaX)) {
+    if (Math.abs(deltaY) > SWIPE_THRESHOLD) {
+     const direction = deltaY > 0 ? 'down' : 'up';
+     const velocity = Math.abs(deltaY) / TOUCH_BOUNCE_THRESHOLD;
 
-   // Only handle vertical swipes (ignore mostly horizontal swipes)
-   if (
-    Math.abs(swipeVertical) > Math.abs(swipeHorizontal) &&
-    Math.abs(swipeVertical) > SWIPE_THRESHOLD
-   ) {
-    const direction = swipeVertical > 0 ? 'down' : 'up';
-    setNavigationDirection(direction);
-    updateCurrentSection(direction);
+     if (velocity > 1) {
+      setNavigationDirection(direction);
+      updateCurrentSection(direction);
+     }
+    }
    }
 
    setTouchStartY(null);
    setTouchStartX(null);
-  },
-  [canScroll, isTransitioning, touchStartY, touchStartX, updateCurrentSection]
- );
+  };
 
- // Setup wheel event listener for desktop
- useEffect(() => {
-  if (matchMedia('(pointer: fine)').matches) {
+  if (isMobile) {
+   window.addEventListener('touchstart', handleTouchStart, { passive: true });
+   window.addEventListener('touchend', handleTouchEnd, { passive: true });
+  } else {
    window.addEventListener('wheel', handleScroll, { passive: false });
-   return () => window.removeEventListener('wheel', handleScroll);
-  } else {
-   const handleTouchStart = (event: TouchEvent) => {
-    setTouchStartY(event.touches[0].clientY);
-    setTouchStartX(event.touches[0].clientX);
-   };
-
-   window.addEventListener('touchstart', handleTouchStart);
-   window.addEventListener('touchend', handleTouchEnd);
-   return () => {
-    window.removeEventListener('touchstart', handleTouchStart);
-    window.removeEventListener('touchend', handleTouchEnd);
-   };
-  }
- }, [handleScroll, handleTouchEnd]);
-
- // Lock body scroll during transitions
- useEffect(() => {
-  if (isTransitioning) {
-   // Lock body scroll when transitioning
-   document.body.classList.add('prevent-scroll');
-  } else {
-   // Unlock when done
-   document.body.classList.remove('prevent-scroll');
   }
 
   return () => {
-   // Cleanup on unmount
-   document.body.classList.remove('prevent-scroll');
+   if (isMobile) {
+    window.removeEventListener('touchstart', handleTouchStart);
+    window.removeEventListener('touchend', handleTouchEnd);
+   } else {
+    window.removeEventListener('wheel', handleScroll);
+   }
   };
+ }, [
+  handleScroll,
+  canScroll,
+  isTransitioning,
+  touchStartY,
+  touchStartX,
+  updateCurrentSection,
+  isMobile,
+ ]);
+
+ useEffect(() => {
+  if (isTransitioning) {
+   document.body.classList.add('prevent-scroll');
+  } else {
+   document.body.classList.remove('prevent-scroll');
+  }
+  return () => document.body.classList.remove('prevent-scroll');
  }, [isTransitioning]);
 
- // Touch events handling
- useEffect(() => {
-  // Only on touch devices
-  if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
-   const handleTouchStart = (e: TouchEvent) => {
-    setTouchStartY(e.touches[0].clientY);
-    setTouchStartX(e.touches[0].clientX);
-   };
-
-   const handleTouchMove = (e: TouchEvent) => {
-    setTouchMoveY(e.touches[0].clientY);
-
-    // Prevent native scrolling
-    if (touchStartY !== null) {
-     const diff = touchStartY - e.touches[0].clientY;
-     if (Math.abs(diff) > 10) {
-      e.preventDefault();
-     }
-    }
-   };
-
-   const handleTouchEnd = () => {
-    if (touchStartY !== null && touchMoveY !== null) {
-     const diff = touchStartY - touchMoveY;
-
-     // Only trigger if swipe is significant
-     if (Math.abs(diff) > 50) {
-      const direction = diff > 0 ? 'down' : 'up';
-      updateCurrentSection(direction);
-     }
-    }
-
-    setTouchStartY(null);
-    setTouchStartX(null);
-    setTouchMoveY(null);
-   };
-
-   document.addEventListener('touchstart', handleTouchStart, {
-    passive: false,
-   });
-   document.addEventListener('touchmove', handleTouchMove, { passive: false });
-   document.addEventListener('touchend', handleTouchEnd, { passive: false });
-
-   return () => {
-    document.removeEventListener('touchstart', handleTouchStart);
-    document.removeEventListener('touchmove', handleTouchMove);
-    document.removeEventListener('touchend', handleTouchEnd);
-   };
-  }
- }, [touchStartY, touchMoveY, updateCurrentSection]);
-
- // Handle external navigation from UI
- const handleNavigation = useCallback(
-  (newIndex: number) => {
-   // Set direction first
-   setNavigationDirection(newIndex > sectionIndex ? 'down' : 'up');
-
-   // Set the section index
-   setSectionIndex(newIndex);
-
-   // Reset subsection index when navigating directly through menu
-   setSubsectionIndex(0);
-  },
-  [sectionIndex]
- );
-
- // Apply theme colors based on current section and subsection
+ // Apply theme colors with transition
  useEffect(() => {
   const colorsMap = SECTION_THEME_MAP[sectionIndex];
   let colors: SectionColors;
 
   if (
    typeof colorsMap === 'object' &&
-   sectionIndex === Sections.Works &&
-   subsectionIndex in colorsMap
-  ) {
-   colors = (colorsMap as { [subKey: number]: SectionColors })[subsectionIndex];
-  } else if (
-   typeof colorsMap === 'object' &&
-   sectionIndex === Sections.Projects &&
+   (sectionIndex === Sections.Works || sectionIndex === Sections.Projects) &&
    subsectionIndex in colorsMap
   ) {
    colors = (colorsMap as { [subKey: number]: SectionColors })[subsectionIndex];
@@ -335,21 +243,32 @@ export const SectionProvider = ({
   }
 
   if (colors) {
-   document.documentElement.style.setProperty(
-    '--theme-background',
-    colors.background
-   );
-   document.documentElement.style.setProperty(
-    '--theme-primary',
-    colors.primary
-   );
-   document.documentElement.style.setProperty(
-    '--theme-secondary',
-    colors.secondary
-   );
-   document.documentElement.style.setProperty('--theme-accent', colors.accent);
+   requestAnimationFrame(() => {
+    document.documentElement.style.setProperty(
+     '--theme-background',
+     colors.background
+    );
+    document.documentElement.style.setProperty(
+     '--theme-primary',
+     colors.primary
+    );
+    document.documentElement.style.setProperty(
+     '--theme-secondary',
+     colors.secondary
+    );
+    document.documentElement.style.setProperty('--theme-accent', colors.accent);
+   });
   }
  }, [sectionIndex, subsectionIndex]);
+
+ const handleNavigation = useCallback(
+  (newIndex: number) => {
+   setNavigationDirection(newIndex > sectionIndex ? 'down' : 'up');
+   setSectionIndex(newIndex);
+   setSubsectionIndex(0);
+  },
+  [sectionIndex]
+ );
 
  return (
   <SectionContext.Provider
