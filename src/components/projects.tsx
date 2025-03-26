@@ -93,14 +93,13 @@ export default function Projects() {
     >
      <div className="relative border-theme-accent border-[6px] sm:border-[8px] md:border-[12px] overflow-hidden rounded-2xl md:rounded-3xl">
       <Image
-       priority
-       loading="eager"
-       width={920}
-       height={540}
-       src={cover}
-       alt={`${title} cover`}
-       className="w-full 2xl:w-[920px] xl:w-[720px] lg:w-[540px] md:max-h-[540px] max-h-[360px] object-contain"
-       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 60vw"
+            priority
+            loading="eager"
+            width={920}
+            height={540}
+            src={cover}
+            alt={`${title} cover`}
+            className="w-full min-w-[280px] 2xl:w-[920px] xl:w-[720px] lg:w-[540px] md:max-h-[540px] max-h-[360px] object-contain"
       />
 
       {overlayColors.map((color, index) => (
