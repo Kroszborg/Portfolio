@@ -34,7 +34,7 @@ const glitchConfig = {
 };
 
 export default function Home() {
- const { setSectionIndex, isInteractionSection } = useSection();
+ const { setSectionIndex } = useSection();
  const [, setIsLoaded] = useState(false);
  const [isMobile, setIsMobile] = useState(false);
 
@@ -64,18 +64,18 @@ export default function Home() {
     ...(isMobileDevice
      ? {
         shake: {
-         velocity: 5, // Reduced for mobile
+         velocity: 5,
          amplitudeX: 0.1,
          amplitudeY: 0.1,
         },
         slice: {
-         count: 3, // Fewer slices for mobile
+         count: 3,
          velocity: 5,
          minHeight: 0.02,
          maxHeight: 0.1,
         },
         timing: {
-         duration: 7000, // Slightly shorter duration on mobile
+         duration: 7000,
         },
        }
      : {}),
@@ -112,28 +112,16 @@ export default function Home() {
   fixOverflow();
   window.addEventListener('resize', fixOverflow);
 
-  // Mark this section as interactive
-  if (isInteractionSection) {
-   const section = document.getElementById('home-section');
-   if (section) {
-    section.setAttribute('data-interactive', 'true');
-   }
-  }
-
   return () => {
    document.body.classList.remove('overflow-hidden');
    document.documentElement.classList.remove('overflow-hidden');
    window.removeEventListener('resize', fixOverflow);
    window.removeEventListener('resize', checkMobile);
   };
- }, [isInteractionSection]);
+ }, []);
 
  return (
-  <div
-   id="home-section"
-   className="flex flex-col items-center justify-center w-full h-full overflow-hidden"
-   data-interactive="true"
-  >
+  <div className="flex flex-col items-center justify-center w-full h-full overflow-hidden">
    {/* Main content container with proper vertical spacing */}
    <div className="flex flex-col items-center justify-center w-full max-w-7xl mx-auto px-4 sm:px-6 h-full">
     {/* Top section with image and name */}
@@ -175,17 +163,13 @@ export default function Home() {
      } gap-4 sm:gap-6 mt-2 sm:mt-0`}
     >
      <button
-      onClick={() => {
-       setSectionIndex(Sections.Contact);
-      }}
+      onClick={() => setSectionIndex(Sections.Contact)}
       className="w-64 sm:w-72 text-theme-background text-lg rounded-2xl bg-white hover:bg-theme-accent font-semibold hover:text-white px-8 py-3 delay-0 hoverable active:brightness-80 hover:tracking-widest transition-all duration-500 hover:shadow-2xl shadow-white relative"
      >
       Contact me
      </button>
      <button
-      onClick={() => {
-       setSectionIndex(Sections.About);
-      }}
+      onClick={() => setSectionIndex(Sections.About)}
       className="w-64 sm:w-72 text-theme-background text-lg rounded-2xl bg-white hover:bg-theme-accent font-semibold hover:text-white px-8 py-3 delay-0 hoverable active:brightness-80 hover:tracking-widest transition-all duration-500 hover:shadow-2xl shadow-white relative"
      >
       About me
