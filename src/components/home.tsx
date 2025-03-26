@@ -34,12 +34,13 @@ const glitchConfig = {
 };
 
 export default function Home() {
- const { setSectionIndex } = useSection();
+ const { setSectionIndex, isInteractionSection } = useSection();
  const [, setIsLoaded] = useState(false);
  const [isMobile, setIsMobile] = useState(false);
 
  useEffect(() => {
-  const checkDevice = () => {
+  // Check if mobile for responsive adjustments
+  const checkMobile = () => {
    const mobile = window.innerWidth < 768;
    setIsMobile(mobile);
 
@@ -48,30 +49,33 @@ export default function Home() {
    document.documentElement.style.setProperty('--vh', `${vh}px`);
   };
 
-  checkDevice();
-  window.addEventListener('resize', checkDevice);
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
 
   const loadGlitch = async () => {
    const { PowerGlitch } = await import('powerglitch');
+
+   // Check if mobile
    const isMobileDevice = window.innerWidth < 768;
 
+   // Create optimized config for mobile
    const optimizedConfig = {
     ...glitchConfig,
     ...(isMobileDevice
      ? {
         shake: {
-         velocity: 5,
+         velocity: 5, // Reduced for mobile
          amplitudeX: 0.1,
          amplitudeY: 0.1,
         },
         slice: {
-         count: 3,
+         count: 3, // Fewer slices for mobile
          velocity: 5,
          minHeight: 0.02,
          maxHeight: 0.1,
         },
         timing: {
-         duration: 7000,
+         duration: 7000, // Slightly shorter duration on mobile
         },
        }
      : {}),
@@ -94,28 +98,52 @@ export default function Home() {
   loadGlitch();
   setIsLoaded(true);
 
-  // Fix mobile scrolling
-  if (window.innerWidth < 768) {
-   document.body.style.overflow = 'hidden';
-   document.documentElement.style.overflow = 'hidden';
+  // Fix for mobile scrollbar
+  const fixOverflow = () => {
+   if (window.innerWidth < 768) {
+    document.body.classList.add('overflow-hidden');
+    document.documentElement.classList.add('overflow-hidden');
+   } else {
+    document.body.classList.remove('overflow-hidden');
+    document.documentElement.classList.remove('overflow-hidden');
+   }
+  };
+
+  fixOverflow();
+  window.addEventListener('resize', fixOverflow);
+
+  // Mark this section as interactive
+  if (isInteractionSection) {
+   const section = document.getElementById('home-section');
+   if (section) {
+    section.setAttribute('data-interactive', 'true');
+   }
   }
 
   return () => {
-   document.body.style.overflow = '';
-   document.documentElement.style.overflow = '';
-   window.removeEventListener('resize', checkDevice);
+   document.body.classList.remove('overflow-hidden');
+   document.documentElement.classList.remove('overflow-hidden');
+   window.removeEventListener('resize', fixOverflow);
+   window.removeEventListener('resize', checkMobile);
   };
- }, []);
+ }, [isInteractionSection]);
 
  return (
-  <div className="relative flex flex-col items-center justify-center w-full h-full overflow-hidden bg-theme-background">
+  <div
+   id="home-section"
+   className="flex flex-col items-center justify-center w-full h-full overflow-hidden"
+   data-interactive="true"
+  >
+   {/* Main content container with proper vertical spacing */}
    <div className="flex flex-col items-center justify-center w-full max-w-7xl mx-auto px-4 sm:px-6 h-full">
+    {/* Top section with image and name */}
     <div className="flex flex-col items-center justify-center w-full relative pt-10 pb-6 sm:pt-0 sm:pb-10">
+     {/* Image and text container with responsive sizing */}
      <div className="relative flex items-center justify-center mb-6 sm:mb-10">
       <div className="absolute inset-0 flex items-center justify-center">
        <Image
         id="cover"
-        className="w-52 md:w-72 lg:w-80 object-contain transform-gpu"
+        className="w-52 md:w-72 lg:w-80 object-contain"
         src={IntroFigure}
         alt="figure"
         priority
@@ -130,6 +158,7 @@ export default function Home() {
       </div>
      </div>
 
+     {/* Tagline with responsive text size */}
      <p className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-white text-center relative mt-4 mb-10 sm:mb-12 px-4 max-w-2xl">
       Let&apos;s create
       <span className="text-theme-primary">
@@ -139,20 +168,25 @@ export default function Home() {
      </p>
     </div>
 
+    {/* Buttons with responsive layout and fixed width */}
     <div
      className={`flex ${
       isMobile ? 'flex-col' : 'flex-row'
      } gap-4 sm:gap-6 mt-2 sm:mt-0`}
     >
      <button
-      onClick={() => setSectionIndex(Sections.Contact)}
-      className="w-64 sm:w-72 text-theme-background text-lg rounded-2xl bg-white hover:bg-theme-accent font-semibold hover:text-white px-8 py-3 min-h-[44px] transform-gpu transition-all duration-500 active:scale-98 focus:outline-none focus:ring-2 focus:ring-theme-primary"
+      onClick={() => {
+       setSectionIndex(Sections.Contact);
+      }}
+      className="w-64 sm:w-72 text-theme-background text-lg rounded-2xl bg-white hover:bg-theme-accent font-semibold hover:text-white px-8 py-3 delay-0 hoverable active:brightness-80 hover:tracking-widest transition-all duration-500 hover:shadow-2xl shadow-white relative"
      >
       Contact me
      </button>
      <button
-      onClick={() => setSectionIndex(Sections.About)}
-      className="w-64 sm:w-72 text-theme-background text-lg rounded-2xl bg-white hover:bg-theme-accent font-semibold hover:text-white px-8 py-3 min-h-[44px] transform-gpu transition-all duration-500 active:scale-98 focus:outline-none focus:ring-2 focus:ring-theme-primary"
+      onClick={() => {
+       setSectionIndex(Sections.About);
+      }}
+      className="w-64 sm:w-72 text-theme-background text-lg rounded-2xl bg-white hover:bg-theme-accent font-semibold hover:text-white px-8 py-3 delay-0 hoverable active:brightness-80 hover:tracking-widest transition-all duration-500 hover:shadow-2xl shadow-white relative"
      >
       About me
      </button>
