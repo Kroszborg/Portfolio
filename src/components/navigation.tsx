@@ -6,7 +6,7 @@ import {
  ANIMATION_DURATION,
  SECTIONS,
  WORK_SUBSECTIONS,
- PROJECT_SUBSECTIONS, // Added import for project subsections
+ PROJECT_SUBSECTIONS,
 } from '@/lib/constants';
 import { generateUniqueTitleSections } from '@/lib/utils';
 import { Sections } from '@/lib/types';
@@ -129,7 +129,10 @@ export default function Navigation() {
       transition={{ duration: ANIMATION_DURATION.MEDIUM }}
      >
       {sectionNavigationOptions.map((section, i) => (
-       <motion.div key={section.title} className="relative">
+       <motion.div
+        key={section.title}
+        className="relative w-full flex flex-col items-center"
+       >
         <motion.button
          onClick={() => {
           setSectionIndex(section.index);
@@ -145,48 +148,47 @@ export default function Navigation() {
         >
          {section.title}
         </motion.button>
+
+        {/* Mobile Subsection Indicators - Redesigned to match reference image */}
         <AnimatePresence>
+         {/* Works Section Mobile Indicators */}
          {section.title === 'Works' && sectionIndex === Sections.Works && (
-          <div className="flex mt-1 space-x-1 absolute">
+          <div className="flex justify-center items-center gap-3 my-1">
            {[...Array(WORK_SUBSECTIONS)].map((_, subIndex) => (
             <motion.button
-             onClick={() => setSubsectionIndex(subIndex)}
+             onClick={() => {
+              setSubsectionIndex(subIndex);
+              setIsHidden(true);
+             }}
              key={subIndex}
-             initial={{ width: '4px', opacity: 0.5 }}
-             animate={{
-              width: subsectionIndex === subIndex ? '24px' : '16px',
-              opacity: subsectionIndex === subIndex ? 1 : 0.5,
-             }}
-             exit={{ width: '4px', opacity: 0.5 }}
-             transition={{
-              duration: ANIMATION_DURATION.MEDIUM,
-              ease: 'easeInOut',
-             }}
-             className="h-1 rounded-full bg-theme-primary"
+             className={`rounded-full w-4 h-4 transition-all duration-200 
+               ${
+                subsectionIndex === subIndex
+                 ? 'bg-theme-primary opacity-100'
+                 : 'bg-theme-primary opacity-50'
+               }`}
             />
            ))}
           </div>
          )}
 
-         {/* Projects Section for mobile - Added */}
+         {/* Projects Section Mobile Indicators */}
          {section.title === 'Projects' &&
           sectionIndex === Sections.Projects && (
-           <div className="flex mt-1 space-x-1 absolute">
+           <div className="flex justify-center items-center gap-3 my-1">
             {[...Array(PROJECT_SUBSECTIONS)].map((_, subIndex) => (
              <motion.button
-              onClick={() => setSubsectionIndex(subIndex)}
+              onClick={() => {
+               setSubsectionIndex(subIndex);
+               setIsHidden(true);
+              }}
               key={subIndex}
-              initial={{ width: '4px', opacity: 0.5 }}
-              animate={{
-               width: subsectionIndex === subIndex ? '24px' : '16px',
-               opacity: subsectionIndex === subIndex ? 1 : 0.5,
-              }}
-              exit={{ width: '4px', opacity: 0.5 }}
-              transition={{
-               duration: ANIMATION_DURATION.MEDIUM,
-               ease: 'easeInOut',
-              }}
-              className="h-1 rounded-full bg-theme-primary"
+              className={`rounded-full w-4 h-4 transition-all duration-200 
+               ${
+                subsectionIndex === subIndex
+                 ? 'bg-theme-primary opacity-100'
+                 : 'bg-theme-primary opacity-50'
+               }`}
              />
             ))}
            </div>
@@ -198,6 +200,8 @@ export default function Navigation() {
      </motion.div>
     )}
    </AnimatePresence>
+
+   {/* Original Hamburger Menu Button */}
    <div
     onClick={toggle}
     className="flex flex-col z-30 justify-around w-10 h-8 cursor-pointer group"

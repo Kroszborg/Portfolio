@@ -1,7 +1,7 @@
 'use client';
 
 import { SectionProvider } from '@/components/section-provider';
-import Section from '@/components/section';
+import Section  from '@/components/section';
 import Frame from '@/components/frame';
 import Cursor from '@/components/ui/cursor';
 import { EnhancedOverlay } from '@/components/EnhancedOverlay';

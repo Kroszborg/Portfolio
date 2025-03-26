@@ -36,7 +36,24 @@ export const SectionProvider = ({
  const [touchStartY, setTouchStartY] = useState<number | null>(null);
  const [touchStartX, setTouchStartX] = useState<number | null>(null);
  const [touchMoveY, setTouchMoveY] = useState<number | null>(null);
- 
+
+ // Reset subsection index when changing sections
+ useEffect(() => {
+  // Reset subsection when changing main sections - except when navigating
+  // from Works to Projects or vice versa, where we handle transitions specially
+  if (sectionIndex !== Sections.Works && sectionIndex !== Sections.Projects) {
+   setSubsectionIndex(0);
+  }
+
+  // Ensure Projects section always starts with first project when coming from non-Works sections
+  if (
+   sectionIndex === Sections.Projects &&
+   navigationDirection === 'down' &&
+   ![Sections.Works].includes(sectionIndex - 1)
+  ) {
+   setSubsectionIndex(0);
+  }
+ }, [sectionIndex, navigationDirection]);
 
  const delayTransition = useCallback(() => {
   return new Promise<void>((resolve) => {
@@ -58,8 +75,6 @@ export const SectionProvider = ({
   });
  }, []);
 
- 
-
  const updateCurrentSection = useCallback(
   async (direction: Direction) => {
    if (isTransitioning) return;
@@ -72,10 +87,11 @@ export const SectionProvider = ({
       direction === 'down' ? prevSubIndex + 1 : prevSubIndex - 1;
 
      if (newSubIndex >= WORK_SUBSECTIONS) {
-      setSubsectionIndex(0);
-      setSectionIndex(Sections.Projects); // Move to Projects section
-      return 0;
+      // Move to Projects section - start at first project
+      setSectionIndex(Sections.Projects);
+      return 0; // Always start with first project when moving from Works to Projects
      } else if (newSubIndex < 0) {
+      // Move to Home section
       setSubsectionIndex(0);
       setSectionIndex(Sections.Home);
       return 0;
@@ -89,10 +105,12 @@ export const SectionProvider = ({
       direction === 'down' ? prevSubIndex + 1 : prevSubIndex - 1;
 
      if (newSubIndex >= PROJECT_SUBSECTIONS) {
+      // Move to About section
       setSubsectionIndex(0);
-      setSectionIndex(Sections.About); // Move to About section
+      setSectionIndex(Sections.About);
       return 0;
      } else if (newSubIndex < 0) {
+      // Move to Works section, last subsection
       setSubsectionIndex(WORK_SUBSECTIONS - 1);
       setSectionIndex(Sections.Works);
       return WORK_SUBSECTIONS - 1;
@@ -101,15 +119,19 @@ export const SectionProvider = ({
      return newSubIndex;
     });
    } else if (sectionIndex === Sections.About && direction === 'up') {
+    // From About to last Project subsection
     setSectionIndex(Sections.Projects);
     setSubsectionIndex(PROJECT_SUBSECTIONS - 1);
    } else if (sectionIndex === Sections.About && direction === 'down') {
+    // From About to Experience
     setSectionIndex(Sections.Experience);
     setSubsectionIndex(0);
    } else if (sectionIndex === Sections.Experience && direction === 'up') {
+    // From Experience to About
     setSectionIndex(Sections.About);
     setSubsectionIndex(0);
    } else {
+    // Default section navigation
     setSubsectionIndex(0);
     handleMainSectionChange(direction);
    }
@@ -119,7 +141,7 @@ export const SectionProvider = ({
   [sectionIndex, isTransitioning, handleMainSectionChange, delayTransition]
  );
 
- // eslint-disable-next-line react-hooks/exhaustive-deps
+ // Scroll handler with throttling
  const handleScroll = useCallback(
   (() => {
    let isThrottled = false;
@@ -137,7 +159,7 @@ export const SectionProvider = ({
 
     isThrottled = true;
 
-    // Debounce the scroll event
+    // Determine scroll direction
     const direction = event.deltaY > 0 ? 'down' : 'up';
 
     setNavigationDirection(direction);
@@ -182,7 +204,7 @@ export const SectionProvider = ({
   [canScroll, isTransitioning, touchStartY, touchStartX, updateCurrentSection]
  );
 
-
+ // Setup wheel event listener for desktop
  useEffect(() => {
   if (matchMedia('(pointer: fine)').matches) {
    window.addEventListener('wheel', handleScroll, { passive: false });
@@ -202,6 +224,7 @@ export const SectionProvider = ({
   }
  }, [handleScroll, handleTouchEnd]);
 
+ // Lock body scroll during transitions
  useEffect(() => {
   if (isTransitioning) {
    // Lock body scroll when transitioning
@@ -217,6 +240,7 @@ export const SectionProvider = ({
   };
  }, [isTransitioning]);
 
+ // Touch events handling
  useEffect(() => {
   // Only on touch devices
   if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
@@ -267,25 +291,7 @@ export const SectionProvider = ({
   }
  }, [touchStartY, touchMoveY, updateCurrentSection]);
 
- useEffect(() => {
-  const handleTouchStart = (event: TouchEvent) => {
-   setTouchStartY(event.touches[0].clientY);
-   setTouchStartX(event.touches[0].clientX);
-  };
-
-  if (matchMedia('(pointer: fine)').matches) {
-   window.addEventListener('wheel', handleScroll, { passive: true });
-   return () => window.removeEventListener('wheel', handleScroll);
-  } else {
-   window.addEventListener('touchstart', handleTouchStart, { passive: true });
-   window.addEventListener('touchend', handleTouchEnd, { passive: true });
-   return () => {
-    window.removeEventListener('touchstart', handleTouchStart);
-    window.removeEventListener('touchend', handleTouchEnd);
-   };
-  }
- }, [handleScroll, handleTouchEnd]);
-
+ // Handle external navigation from UI
  const handleNavigation = useCallback(
   (newIndex: number) => {
    // Set direction first
@@ -294,27 +300,13 @@ export const SectionProvider = ({
    // Set the section index
    setSectionIndex(newIndex);
 
-   // No need to reset subsectionIndex here as the components will handle it themselves
+   // Reset subsection index when navigating directly through menu
+   setSubsectionIndex(0);
   },
   [sectionIndex]
  );
 
- // Then in the component transitions, make sure it's working:
- useEffect(() => {
-  if (isTransitioning) {
-   // Lock body scroll when transitioning
-   document.body.classList.add('prevent-scroll');
-  } else {
-   // Unlock when done
-   document.body.classList.remove('prevent-scroll');
-  }
-
-  return () => {
-   // Cleanup on unmount
-   document.body.classList.remove('prevent-scroll');
-  };
- }, [isTransitioning]);
-
+ // Apply theme colors based on current section and subsection
  useEffect(() => {
   const colorsMap = SECTION_THEME_MAP[sectionIndex];
   let colors: SectionColors;

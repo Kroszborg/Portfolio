@@ -1,43 +1,34 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useSection } from '@/lib/hooks';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ANIMATION_DURATION, PROJECTS_ITEMS } from '@/lib/constants';
 import { ExternalLink } from 'lucide-react';
+import { Sections } from '@/lib/types';
 
 export default function Projects() {
- const { subsectionIndex, setSubsectionIndex, isTransitioning } = useSection();
- const [currentProjectItem, setCurrentProjectItem] = useState(0);
+ const { sectionIndex, subsectionIndex, setSubsectionIndex, isTransitioning } =
+  useSection();
 
- // Reset to first project when component mounts
+ // Force reset to the first project (index 0) when component mounts or when switching to Projects section
  useEffect(() => {
-  setSubsectionIndex(0);
-  setCurrentProjectItem(0);
- }, []);
+  // Only reset when we're on the Projects section
+  if (sectionIndex === Sections.Projects) {
+   // Force reset to first project (MetaMorpher)
+   setSubsectionIndex(0);
+  }
+ }, [sectionIndex, setSubsectionIndex]);
 
- // Update currentProjectItem when subsectionIndex changes
- useEffect(() => {
-  // This makes sure we respond to subsection changes with animation
-  const timeout = setTimeout(() => {
-   // Make sure the index is valid
-   const safeIndex = Math.min(
-    Math.max(0, subsectionIndex),
-    PROJECTS_ITEMS.length - 1
-   );
-   setCurrentProjectItem(safeIndex);
-  }, ANIMATION_DURATION.MEDIUM * 1000);
-
-  return () => {
-   clearTimeout(timeout);
-  };
- }, [subsectionIndex]);
-
- // Safely get current project item
+ // Always use the first project as fallback
+ const safeIndex =
+  subsectionIndex < PROJECTS_ITEMS.length && subsectionIndex >= 0
+   ? subsectionIndex
+   : 0;
  const { cover, title, subject, description, demoLink, techStack } =
-  PROJECTS_ITEMS[currentProjectItem];
+  PROJECTS_ITEMS[safeIndex];
 
  const overlayVariants = (delay: number) => ({
   initial: { width: '0%', originX: 0 },
@@ -58,10 +49,18 @@ export default function Projects() {
   'bg-theme-primary',
  ];
 
+ // For debugging
+ console.log(
+  'Projects section rendered with subsectionIndex:',
+  subsectionIndex
+ );
+ console.log('Using project at safeIndex:', safeIndex);
+ console.log('Project title:', title);
+
  return (
   <div className="relative flex items-center justify-center mx-auto px-5">
    <div className="relative flex flex-col lg:flex-row items-center justify-center">
-    <div className="relative border-theme-accent border-[12px] overflow-hidden rounded-3xl">
+    <div className="relative border-theme-accent border-[6px] sm:border-[8px] md:border-[12px] overflow-hidden rounded-2xl md:rounded-3xl">
      <Image
       priority
       loading="eager"
@@ -75,7 +74,7 @@ export default function Projects() {
 
      {overlayColors.map((color, index) => (
       <motion.div
-       key={`image-overlay-${subsectionIndex}-${index}`}
+       key={`image-overlay-${safeIndex}-${index}`}
        initial="initial"
        animate="animate"
        custom={index * 0.2}
@@ -125,7 +124,7 @@ export default function Projects() {
      <div className="absolute inset-0 h-full rounded-3xl mt-1 lg:mt-0 lg:overflow-hidden z-10">
       {overlayColors.map((color, index) => (
        <motion.div
-        key={`info-overlay-${subsectionIndex}-${index}`}
+        key={`info-overlay-${safeIndex}-${index}`}
         initial="initial"
         animate="animate"
         custom={index * 0.1}
