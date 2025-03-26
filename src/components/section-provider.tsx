@@ -130,35 +130,33 @@ export const SectionProvider = ({ children }: { children: React.ReactNode }) => 
   ]
  );
 
+ let isThrottled = false;
+ let lastScrollTime = Date.now();
+
  const handleScroll = useCallback(
-  (() => {
-   let isThrottled = false;
-   let lastScrollTime = Date.now();
+  (event: WheelEvent) => {
+   if (isThrottled || !canScroll || isTransitioning) {
+    event.preventDefault();
+    return;
+   }
 
-   return (event: WheelEvent) => {
-    if (isThrottled || !canScroll || isTransitioning) {
-     event.preventDefault();
-     return;
-    }
+   const now = Date.now();
+   if (now - lastScrollTime < SCROLL_TIMEOUT) {
+    event.preventDefault();
+    return;
+   }
 
-    const now = Date.now();
-    if (now - lastScrollTime < SCROLL_TIMEOUT) {
-     event.preventDefault();
-     return;
-    }
+   const direction = event.deltaY > 0 ? 'down' : 'up';
+   setNavigationDirection(direction);
+   updateCurrentSection(direction);
 
-    const direction = event.deltaY > 0 ? 'down' : 'up';
-    setNavigationDirection(direction);
-    updateCurrentSection(direction);
+   isThrottled = true;
+   lastScrollTime = now;
 
-    isThrottled = true;
-    lastScrollTime = now;
-
-    setTimeout(() => {
-     isThrottled = false;
-    }, SCROLL_TIMEOUT);
-   };
-  })(),
+   setTimeout(() => {
+    isThrottled = false;
+   }, SCROLL_TIMEOUT);
+  },
   [canScroll, isTransitioning, updateCurrentSection]
  );
 
