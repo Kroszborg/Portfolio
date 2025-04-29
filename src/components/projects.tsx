@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ANIMATION_DURATION, PROJECTS_ITEMS } from '@/lib/constants';
-import { ExternalLink } from 'lucide-react';
 import { Sections } from '@/lib/types';
 
 export default function Projects() {
@@ -93,13 +92,13 @@ export default function Projects() {
     >
      <div className="relative border-theme-accent border-[6px] sm:border-[8px] md:border-[12px] overflow-hidden rounded-2xl md:rounded-3xl">
       <Image
-            priority
-            loading="eager"
-            width={920}
-            height={540}
-            src={cover}
-            alt={`${title} cover`}
-            className="w-full min-w-[280px] 2xl:w-[920px] xl:w-[720px] lg:w-[540px] md:max-h-[540px] max-h-[360px] object-contain"
+       priority
+       loading="eager"
+       width={920}
+       height={540}
+       src={cover}
+       alt={`${title} cover`}
+       className="w-full min-w-[280px] 2xl:w-[920px] xl:w-[720px] lg:w-[540px] md:max-h-[540px] max-h-[360px] object-contain"
       />
 
       {overlayColors.map((color, index) => (
@@ -162,12 +161,11 @@ export default function Projects() {
           href={demoLink}
           target="_blank"
           rel="noopener noreferrer"
-          className={`flex items-center justify-center gap-2 text-center border border-theme-primary hoverable transition-all delay-0 hover:tracking-widest font-bold text-theme-primary text-sm px-6 py-2 rounded-xl ${
+          className={`text-center bg-theme-primary hoverable transition-all delay-0 hover:tracking-widest font-bold text-theme-background text-sm px-4 sm:px-6 py-2 rounded-xl ${
            isTransitioning ? '' : 'z-30 relative'
           }`}
          >
-          <ExternalLink className="w-4 h-4" />
-          <span>Live Demo</span>
+          Visit
          </Link>
         </motion.div>
        )}

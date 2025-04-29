@@ -7,7 +7,6 @@ import Cursor from '@/components/ui/cursor';
 import { EnhancedOverlay } from '@/components/EnhancedOverlay';
 import ErrorBoundary from '@/components/error-boundary';
 import EnhancedNavigation from '@/components/enhanced-navigation';
-import MobileBottomNav from '@/components/mobile-bottom-nav';
 import { useEffect, useState } from 'react';
 
 export default function Page() {
@@ -67,7 +66,6 @@ export default function Page() {
      <EnhancedOverlay />
      {!isMobile && <Cursor />}
      <EnhancedNavigation />
-     <MobileBottomNav />
     </SectionProvider>
    </ErrorBoundary>
   </main>
