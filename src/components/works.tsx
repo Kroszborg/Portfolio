@@ -84,7 +84,7 @@ export default function Works() {
      ))}
      <div
       className="relative"
-      style={{ zIndex: 9999, position: 'relative', pointerEvents: 'auto' }}
+      style={{ zIndex: 99, position: 'relative', pointerEvents: 'auto' }}
      >
       <button
        onClick={handleVisitClick}

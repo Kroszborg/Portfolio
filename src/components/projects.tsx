@@ -127,7 +127,7 @@ export default function Projects() {
           delay: ANIMATION_DURATION.MEDIUM,
          }}
          style={{
-          zIndex: 9999,
+          zIndex: 99,
           position: 'relative',
           pointerEvents: 'auto',
           width: '100%',
