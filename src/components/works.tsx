@@ -4,11 +4,10 @@ import React, { useEffect, useState } from 'react';
 import { useSection } from '@/lib/hooks';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import Link from 'next/link';
 import { ANIMATION_DURATION, WORKS_ITEMS } from '@/lib/constants';
 
 export default function Works() {
- const { subsectionIndex, isTransitioning } = useSection();
+ const { subsectionIndex } = useSection();
  const [currentWorkItem, setCurrentWorkItem] = useState(0); // Start at first item
 
  // Update when subsectionIndex changes with animation delay
@@ -51,6 +50,13 @@ export default function Works() {
   'bg-theme-primary',
  ];
 
+ // Function to directly navigate without using Link component
+ const handleVisitClick = () => {
+  // Using window.location directly to avoid any event propagation issues
+  window.location.href = link;
+  return false; // Prevent default behavior
+ };
+
  return (
   <div className="relative flex items-center justify-center mx-auto px-4 sm:px-5 py-4 md:py-0">
    <div className="relative flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-0">
@@ -72,10 +78,21 @@ export default function Works() {
        animate="animate"
        custom={index * 0.2}
        variants={overlayVariants(index * 0.2)}
-       className={`absolute inset-0 h-full ${color} z-[${20 - index}]`}
-       style={{ originX: 0 }}
+       className={`absolute inset-0 h-full ${color}`}
+       style={{ originX: 0, zIndex: 20 - index }}
       />
      ))}
+     <div
+      className="relative"
+      style={{ zIndex: 9999, position: 'relative', pointerEvents: 'auto' }}
+     >
+      <button
+       onClick={handleVisitClick}
+       className="block w-full text-center bg-theme-primary hoverable transition-all delay-0 hover:tracking-widest font-bold text-theme-background text-sm px-4 sm:px-6 py-2 rounded-xl"
+      >
+       Visit
+      </button>
+     </div>
     </div>
 
     <div className="relative flex flex-col w-full md:max-w-lg lg:w-96 pt-4 pb-4 px-4 lg:px-9 lg:pt-10 border-theme-accent border lg:border-2 lg:right-28 rounded-2xl md:rounded-3xl z-10">
@@ -97,17 +114,6 @@ export default function Works() {
       ))}
      </div>
 
-     <Link
-      href={link}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`text-center bg-theme-primary hoverable transition-all delay-0 hover:tracking-widest font-bold text-theme-background text-sm px-4 sm:px-6 py-2 rounded-xl ${
-       isTransitioning ? '' : 'z-30 relative'
-      }`}
-     >
-      Visit
-     </Link>
-
      <div className="absolute inset-0 h-full rounded-3xl bg-theme-background -z-10 lg:shadow-2xl" />
      <div className="absolute inset-0 h-full rounded-3xl mt-1 lg:mt-0 lg:overflow-hidden z-10">
       {overlayColors.map((color, index) => (
@@ -117,10 +123,8 @@ export default function Works() {
         animate="animate"
         custom={index * 0.1}
         variants={overlayVariants(index * 0.1)}
-        className={`absolute lg:rounded-3xl inset-0 h-full ${color} z-[${
-         20 - index
-        }]`}
-        style={{ originX: 0 }}
+        className={`absolute lg:rounded-3xl inset-0 h-full ${color}`}
+        style={{ originX: 0, zIndex: 20 - index }}
        />
       ))}
      </div>

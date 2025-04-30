@@ -4,13 +4,11 @@ import React, { useEffect, useState } from 'react';
 import { useSection } from '@/lib/hooks';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
-import Link from 'next/link';
 import { ANIMATION_DURATION, PROJECTS_ITEMS } from '@/lib/constants';
 import { Sections } from '@/lib/types';
 
 export default function Projects() {
- const { sectionIndex, subsectionIndex, setSubsectionIndex, isTransitioning } =
-  useSection();
+ const { sectionIndex, subsectionIndex, setSubsectionIndex } = useSection();
  // Track current project index locally
  const [currentProject, setCurrentProject] = useState(0);
 
@@ -79,6 +77,13 @@ export default function Projects() {
   },
  };
 
+ // Function to directly navigate without using Link component
+ const handleVisitClick = () => {
+  // Using window.location directly to avoid any event propagation issues
+  window.location.href = demoLink;
+  return false; // Prevent default behavior
+ };
+
  return (
   <div className="relative flex items-center justify-center mx-auto px-5">
    <AnimatePresence mode="wait">
@@ -108,10 +113,35 @@ export default function Projects() {
         animate="animate"
         custom={index * 0.2}
         variants={overlayVariants(index * 0.2)}
-        className={`absolute inset-0 h-full ${color} z-[${20 - index}]`}
-        style={{ originX: 0 }}
+        className={`absolute inset-0 h-full ${color}`}
+        style={{ originX: 0, zIndex: 20 - index }}
        />
       ))}
+      <div className="flex gap-4">
+       {demoLink && (
+        <motion.div
+         initial={{ opacity: 0, scale: 0.9 }}
+         animate={{ opacity: 1, scale: 1 }}
+         transition={{
+          duration: ANIMATION_DURATION.MEDIUM,
+          delay: ANIMATION_DURATION.MEDIUM,
+         }}
+         style={{
+          zIndex: 9999,
+          position: 'relative',
+          pointerEvents: 'auto',
+          width: '100%',
+         }}
+        >
+         <button
+          onClick={handleVisitClick}
+          className="block w-full text-center bg-theme-primary hoverable transition-all delay-0 hover:tracking-widest font-bold text-theme-background text-sm px-4 sm:px-6 py-2 rounded-xl"
+         >
+          Visit
+         </button>
+        </motion.div>
+       )}
+      </div>
      </div>
 
      <motion.div
@@ -147,30 +177,6 @@ export default function Projects() {
        ))}
       </div>
 
-      <div className="flex gap-4">
-       {demoLink && (
-        <motion.div
-         initial={{ opacity: 0, scale: 0.9 }}
-         animate={{ opacity: 1, scale: 1 }}
-         transition={{
-          duration: ANIMATION_DURATION.MEDIUM,
-          delay: ANIMATION_DURATION.MEDIUM,
-         }}
-        >
-         <Link
-          href={demoLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`text-center bg-theme-primary hoverable transition-all delay-0 hover:tracking-widest font-bold text-theme-background text-sm px-4 sm:px-6 py-2 rounded-xl ${
-           isTransitioning ? '' : 'z-30 relative'
-          }`}
-         >
-          Visit
-         </Link>
-        </motion.div>
-       )}
-      </div>
-
       <div className="absolute inset-0 h-full rounded-3xl bg-theme-background -z-10 lg:shadow-2xl" />
       <div className="absolute inset-0 h-full rounded-3xl mt-1 lg:mt-0 lg:overflow-hidden z-10">
        {overlayColors.map((color, index) => (
@@ -180,10 +186,8 @@ export default function Projects() {
          animate="animate"
          custom={index * 0.1}
          variants={overlayVariants(index * 0.1)}
-         className={`absolute lg:rounded-3xl inset-0 h-full ${color} z-[${
-          20 - index
-         }]`}
-         style={{ originX: 0 }}
+         className={`absolute lg:rounded-3xl inset-0 h-full ${color}`}
+         style={{ originX: 0, zIndex: 20 - index }}
         />
        ))}
       </div>
