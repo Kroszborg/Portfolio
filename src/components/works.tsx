@@ -61,37 +61,38 @@ export default function Works() {
   <div className="relative flex items-center justify-center mx-auto px-4 sm:px-5 py-4 md:py-0">
    <div className="relative flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-0">
     <div className="relative border-theme-accent border-[6px] sm:border-[8px] md:border-[12px] overflow-hidden rounded-2xl md:rounded-3xl max-w-full">
-     <Image
-      priority
-      loading="eager"
-      width={920}
-      height={540}
-      src={cover}
-      alt={`${title} cover`}
-      className="w-full min-w-[280px] 2xl:w-[920px] xl:w-[720px] lg:w-[540px] md:max-h-[540px] max-h-[360px] object-contain"
-     />
-
-     {overlayColors.map((color, index) => (
-      <motion.div
-       key={`image-overlay-${currentWorkItem}-${index}`}
-       initial="initial"
-       animate="animate"
-       custom={index * 0.2}
-       variants={overlayVariants(index * 0.2)}
-       className={`absolute inset-0 h-full ${color}`}
-       style={{ originX: 0, zIndex: 20 - index }}
+     <div className="relative w-full">
+      <Image
+       priority
+       loading="eager"
+       width={920}
+       height={540}
+       src={cover}
+       alt={`${title} cover`}
+       className="w-full min-w-[280px] 2xl:w-[920px] xl:w-[720px] lg:w-[540px] md:max-h-[540px] max-h-[400px] object-cover"
       />
-     ))}
-     <div
-      className="relative"
-      style={{ zIndex: 99, position: 'relative', pointerEvents: 'auto' }}
-     >
-      <button
-       onClick={handleVisitClick}
-       className="block w-full text-center bg-theme-primary hoverable transition-all delay-0 hover:tracking-widest font-bold text-theme-background text-sm px-4 sm:px-6 py-2 rounded-xl"
-      >
-       Visit
-      </button>
+      {overlayColors.map((color, index) => (
+       <motion.div
+        key={`image-overlay-${currentWorkItem}-${index}`}
+        initial="initial"
+        animate="animate"
+        custom={index * 0.2}
+        variants={overlayVariants(index * 0.2)}
+        className={`absolute inset-0 h-full ${color}`}
+        style={{ originX: 0, zIndex: 20 - index }}
+       />
+      ))}
+      {link && (
+       <div className="absolute bottom-0 left-0 w-full flex justify-center pb-4 z-20">
+        <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-t from-theme-background/90 to-transparent pointer-events-none rounded-b-2xl z-10" />
+        <button
+         onClick={handleVisitClick}
+         className="relative z-20 w-11/12 sm:w-3/4 text-theme-background text-lg rounded-2xl bg-white hover:bg-theme-accent font-semibold hover:text-white px-8 py-3 hoverable active:brightness-80 hover:tracking-widest transition-all duration-500 hover:shadow-2xl shadow-white"
+        >
+         Visit
+        </button>
+       </div>
+      )}
      </div>
     </div>
 
