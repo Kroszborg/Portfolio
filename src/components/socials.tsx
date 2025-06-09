@@ -51,7 +51,7 @@ export default function Socials({ className }: { className?: string }) {
                 </motion.div>
             </Link>
             <Link
-                href="https://x.com/abhimanpanwar"
+                href="https://x.com/kroszborgg"
                 target="_blank"
                 aria-label="Abhiman Panwar's Twitter profile (opens in a new tab)"
             >

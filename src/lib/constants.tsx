@@ -11,6 +11,7 @@ import webalora from '@/assets/images/webalora-cover.webp';
 import Sparkonomy from '@/assets/images/sparkonomy.webp';
 import Metamorpher from '@/assets/images/Metamorpher.webp';
 import Wavex from '@/assets/images/wavex.webp';
+import LocalGovAI from '@/assets/images/LocalGovAI.webp';
 
 export const ANIMATION_DURATION = {
  SHORT: 0.2,
@@ -104,6 +105,12 @@ export const THEMES: Record<string, SectionColors> = {
   secondary: 'var(--theme-9-secondary)',
   accent: 'var(--theme-9-accent)',
  },
+ LocalGovAI: {
+  background: 'var(--theme-10-background)',
+  primary: 'var(--theme-10-primary)',
+  secondary: 'var(--theme-10-secondary)',
+  accent: 'var(--theme-10-accent)',
+ },
 };
 
 export const SECTION_THEME_MAP: {
@@ -117,8 +124,9 @@ export const SECTION_THEME_MAP: {
  },
  [Sections.Projects]: {
   0: THEMES.metamorpher,
-  1: THEMES.aiTripPlanner,
-  2: THEMES.waiterWebsite,
+  1: THEMES.LocalGovAI,
+  2: THEMES.aiTripPlanner,
+  3: THEMES.waiterWebsite,
  },
  [Sections.About]: THEMES.about,
  [Sections.Experience]: THEMES.experiences,
@@ -166,6 +174,15 @@ export const PROJECTS_ITEMS = [
   techStack: ['Next.js', 'TypeScript', 'TailwindCSS', 'WebAssembly', 'FFmpeg'],
  },
  {
+  cover: LocalGovAI,
+  title: 'LocalGov.AI',
+  subject: 'Understand Your Local Laws in Plain English',
+  description:
+   'LocalGov.AI is your AI-powered guide to understanding local government laws and policies in plain English',
+  demoLink: 'https://localgov.kroszborg.co/',
+  techStack: ['Next.js', 'TypeScript', 'TailwindCSS', 'OpenAI'],
+ },
+ {
   cover: Aitriplanner,
   title: 'AI Trip Planner',
   subject: 'AI-Powered Travel Planning',
@@ -176,7 +193,7 @@ export const PROJECTS_ITEMS = [
  },
  {
   cover: Wavex,
-  title: 'WaveX Ai',
+  title: 'WaveX AI',
   subject: 'Startup Product Development',
   description:
    'Connect with investors who believe in your vision through our AI-powered matching platform.',

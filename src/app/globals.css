@@ -46,16 +46,22 @@
   --theme-6-accent: #0d5c63;
 
   /* AI Trip Planner project */
-  --theme-7-background: #9d174d;
-  --theme-7-primary: #f8d3e2;
-  --theme-7-secondary: #ffffff;
-  --theme-7-accent: #5c0e2e;
+  --theme-10-background: #9d174d;
+  --theme-10-primary: #f8d3e2;
+  --theme-10-secondary: #ffffff;
+  --theme-10-accent: #5c0e2e;
 
   /* WaveX project */
-  --theme-8-background: #1c2536;
-  --theme-8-primary: #63cdff;
-  --theme-8-secondary: #e2f3ff;
-  --theme-8-accent: #3282b8;
+  --theme-8-background: #330c4a;
+  --theme-8-primary: #ffffff;
+  --theme-8-secondary: #ffffff;
+  --theme-8-accent: #8d02b0;
+
+  /* LocalGovAI project */
+  --theme-7-background: #1c2536;
+  --theme-7-primary: #63cdff;
+  --theme-7-secondary: #008aec;
+  --theme-7-accent: #3282b8;
 
   /* about - Deep Space Blue */
   --theme-9-background: #0a192f;
