@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SKILLS } from '@/lib/constants';
-import { Code, Book, Heart, Compass, Terminal } from 'lucide-react';
+import { Code, Book, Heart, Terminal } from 'lucide-react';
 import { useSection } from '@/lib/hooks';
 import { Sections } from '@/lib/types';
 
@@ -11,6 +11,18 @@ export default function About() {
  const [activeTab, setActiveTab] = useState('skills');
  const contentRef = useRef<HTMLDivElement>(null);
  const { sectionIndex } = useSection();
+ const touchStartY = useRef<number | null>(null);
+ const [isMobile, setIsMobile] = useState(false);
+
+ // Check if device is mobile
+ useEffect(() => {
+  const checkMobile = () => {
+   setIsMobile(window.innerWidth < 768);
+  };
+  checkMobile();
+  window.addEventListener('resize', checkMobile);
+  return () => window.removeEventListener('resize', checkMobile);
+ }, []);
 
  // Reset scroll position when section changes
  useEffect(() => {
@@ -22,7 +34,6 @@ export default function About() {
  // Handle section transitions
  useEffect(() => {
   if (sectionIndex !== Sections.About) {
-   // Reset tab when leaving the About section
    setActiveTab('skills');
   }
  }, [sectionIndex]);
@@ -34,7 +45,10 @@ export default function About() {
   transition: { duration: 0.3 },
  };
 
- const handleScroll = (e: React.TouchEvent<HTMLDivElement>) => {
+ const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+  if (!isMobile) return;
+
+  touchStartY.current = e.touches[0].clientY;
   const el = e.currentTarget;
   const isAtTop = el.scrollTop <= 0;
   const isAtBottom =
@@ -43,6 +57,25 @@ export default function About() {
   if (!isAtTop && !isAtBottom) {
    e.stopPropagation();
   }
+ };
+
+ const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+  if (!isMobile || !touchStartY.current) return;
+
+  const currentY = e.touches[0].clientY;
+  const deltaY = touchStartY.current - currentY;
+  const el = e.currentTarget;
+  const isAtTop = el.scrollTop <= 0;
+  const isAtBottom =
+   Math.abs(el.scrollHeight - el.scrollTop - el.clientHeight) < 1;
+
+  // Allow section navigation only at edges and in the correct direction
+  if ((isAtTop && deltaY < 0) || (isAtBottom && deltaY > 0)) {
+   return;
+  }
+
+  // Otherwise prevent section navigation
+  e.stopPropagation();
  };
 
  return (
@@ -66,21 +99,9 @@ export default function About() {
     </motion.div>
 
     {/* Tab Navigation */}
-    <div className="flex justify-between border-b border-theme-accent/20 mb-6 flex-shrink-0 bg-theme-background sticky top-16 z-10">
+    <div className="flex justify-center mb-6 flex-shrink-0 bg-theme-background sticky top-16 z-10">
      {[
       { id: 'skills', label: 'Skills', icon: <Terminal className="h-4 w-4" /> },
-      {
-       id: 'journey',
-       label: 'Journey',
-       icon: <Compass className="h-4 w-4" />,
-      },
-      {
-       id: 'education',
-       label: 'Education',
-       icon: <Book className="h-4 w-4" />,
-      },
-      { id: 'values', label: 'Values', icon: <Heart className="h-4 w-4" /> },
-      { id: 'code', label: 'Code', icon: <Code className="h-4 w-4" /> },
      ].map((tab) => (
       <button
        key={tab.id}
@@ -93,7 +114,7 @@ export default function About() {
                 }`}
       >
        {tab.icon}
-       <span className="text-sm whitespace-nowrap">{tab.label}</span>
+       <span className="text-sm">{tab.label}</span>
        {activeTab === tab.id && (
         <motion.div
          className="absolute bottom-0 left-0 right-0 h-0.5 bg-theme-primary"
@@ -108,14 +129,15 @@ export default function About() {
     {/* Scrollable Content Area */}
     <div
      ref={contentRef}
-     className="flex-1 overflow-y-auto custom-scrollbar"
+     className={`flex-1 overflow-y-auto custom-scrollbar ${
+      isMobile ? 'overscroll-contain' : ''
+     }`}
      style={{
-      touchAction: 'pan-y pinch-zoom',
+      touchAction: isMobile ? 'pan-y pinch-zoom' : 'auto',
       WebkitOverflowScrolling: 'touch',
-      overscrollBehavior: 'contain',
      }}
-     onTouchStart={handleScroll}
-     onTouchMove={handleScroll}
+     onTouchStart={handleTouchStart}
+     onTouchMove={handleTouchMove}
     >
      <AnimatePresence mode="wait">
       <motion.div key={activeTab} {...fadeAnimation} className="py-4 pb-16">
@@ -152,263 +174,6 @@ export default function About() {
            </div>
           </motion.div>
          ))}
-        </div>
-       )}
-
-       {activeTab === 'journey' && (
-        <div className="px-4">
-         <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-theme-primary via-theme-accent/30 to-transparent"></div>
-
-          {[
-           {
-            year: '2025',
-            title: 'WebAlora',
-            description: 'Website Developer',
-            current: true,
-            icon: '🚀',
-           },
-           {
-            year: '2025',
-            title: 'StepNex Technologies',
-            description: 'Frontend Developer Intern',
-            icon: '💻',
-           },
-           {
-            year: '2024',
-            title: 'The Waiter Company',
-            description: 'Frontend Developer Intern',
-            icon: '🍽️',
-           },
-           {
-            year: '2023',
-            title: 'Started B.Tech',
-            description: 'IT, Manipal University',
-            icon: '🎓',
-           },
-          ].map((item, index) => (
-           <motion.div
-            key={index}
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: index * 0.15, duration: 0.5 }}
-            className="relative mb-8 last:mb-0"
-           >
-            {/* Timeline dot */}
-            <div
-             className="absolute left-6 top-6 w-3 h-3 rounded-full border-2 transform -translate-x-1/2 z-10
-                          bg-theme-background border-theme-primary shadow-lg shadow-theme-primary/20"
-            ></div>
-
-            {/* Content card */}
-            <div className="ml-12">
-             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.15 + 0.1 }}
-              className={`relative p-6 rounded-2xl border group
-                         ${
-                          item.current
-                           ? 'bg-gradient-to-br from-theme-accent/20 to-theme-accent/10 border-theme-primary/30 shadow-lg shadow-theme-primary/10'
-                           : 'bg-theme-accent/5 border-theme-accent/20 hover:bg-theme-accent/10 hover:border-theme-accent/30 hover:shadow-md'
-                         }
-                         ${item.current ? 'ring-1 ring-theme-primary/20' : ''}`}
-             >
-              {/* Icon */}
-              <div
-               className="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-theme-background border-2 border-theme-accent/30 
-                            flex items-center justify-center text-lg shadow-md"
-              >
-               {item.icon}
-              </div>
-
-              {/* Current badge */}
-              {item.current && (
-               <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.5 }}
-                className="absolute -top-2 -right-2 px-2 py-1 bg-theme-primary text-theme-background text-xs font-medium rounded-full"
-               >
-                Current
-               </motion.div>
-              )}
-
-              {/* Year */}
-              <div className="flex items-center gap-3 mb-3">
-               <span className="text-sm font-bold text-theme-primary bg-theme-accent/20 px-3 py-1 rounded-full">
-                {item.year}
-               </span>
-               {item.current && (
-                <span className="text-xs text-theme-secondary bg-theme-accent/10 px-2 py-1 rounded-full">
-                 Present
-                </span>
-               )}
-              </div>
-
-              {/* Title */}
-              <h3
-               className={`text-lg font-bold mb-2 transition-colors
-                             ${
-                              item.current
-                               ? 'text-theme-primary'
-                               : 'text-theme-primary group-hover:text-theme-primary'
-                             }`}
-              >
-               {item.title}
-              </h3>
-
-              {/* Description */}
-              <p className="text-sm text-theme-secondary leading-relaxed">
-               {item.description}
-              </p>
-
-              {/* Hover effect */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-theme-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-             </motion.div>
-            </div>
-           </motion.div>
-          ))}
-
-          {/* End line decoration */}
-          <div className="absolute left-6 bottom-0 w-0.5 h-4 bg-gradient-to-b from-theme-accent/30 to-transparent"></div>
-         </div>
-        </div>
-       )}
-
-       {activeTab === 'education' && (
-        <div className="space-y-6">
-         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-theme-accent/10 p-6 rounded-xl hover:bg-theme-accent/15 transition-colors"
-         >
-          <div className="flex items-start gap-4">
-           <div className="w-12 h-12 rounded-xl bg-theme-accent/20 flex items-center justify-center flex-shrink-0">
-            <Book className="h-6 w-6 text-theme-primary" />
-           </div>
-           <div>
-            <h3 className="text-xl font-bold text-theme-primary">
-             B.Tech in Information Technology
-            </h3>
-            <p className="text-theme-secondary text-sm mt-1">
-             Manipal University Jaipur, 2023-2027
-            </p>
-            <div className="mt-4 space-y-2">
-             <p className="text-theme-secondary text-sm">
-              • Focusing on web technologies and software engineering
-             </p>
-             <p className="text-theme-secondary text-sm">
-              • Coursework: Data Structures, Web Development, UI/UX
-             </p>
-            </div>
-           </div>
-          </div>
-         </motion.div>
-        </div>
-       )}
-
-       {activeTab === 'values' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-         {[
-          {
-           title: 'Clean Code',
-           description: 'Writing maintainable, readable code',
-           icon: <Code className="h-5 w-5" />,
-          },
-          {
-           title: 'User-Centered',
-           description: 'Interfaces that prioritize user needs',
-           icon: <Heart className="h-5 w-5" />,
-          },
-          {
-           title: 'Learning',
-           description: 'Always exploring new technologies',
-           icon: <Book className="h-5 w-5" />,
-          },
-          {
-           title: 'Detail Focus',
-           description: 'Ensuring every pixel is perfect',
-           icon: <Terminal className="h-5 w-5" />,
-          },
-         ].map((value, index) => (
-          <motion.div
-           key={index}
-           initial={{ opacity: 0, y: 20 }}
-           animate={{ opacity: 1, y: 0 }}
-           transition={{ delay: index * 0.1 }}
-           className="bg-theme-accent/10 p-4 rounded-xl hover:bg-theme-accent/15 transition-colors"
-          >
-           <div className="flex items-center gap-3 mb-2">
-            <div className="w-8 h-8 rounded-lg bg-theme-accent/20 flex items-center justify-center text-theme-primary">
-             {value.icon}
-            </div>
-            <h3 className="text-base font-semibold text-theme-primary">
-             {value.title}
-            </h3>
-           </div>
-           <p className="text-theme-secondary text-sm">{value.description}</p>
-          </motion.div>
-         ))}
-        </div>
-       )}
-
-       {activeTab === 'code' && (
-        <div className="space-y-6">
-         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-theme-accent/10 p-6 rounded-xl"
-         >
-          <h3 className="text-xl font-semibold text-theme-primary mb-4">
-           My Coding Philosophy
-          </h3>
-          <div className="space-y-4">
-           <p className="text-theme-secondary text-sm">
-            I believe that code should be not just functional but beautiful. My
-            approach is guided by these principles:
-           </p>
-           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-            className="pl-4 border-l-2 border-theme-accent/20 py-3 bg-theme-accent/5 rounded-r-xl"
-           >
-            <p className="italic text-theme-secondary text-sm">
-             &quot;Simplicity is the ultimate sophistication.&quot;
-            </p>
-           </motion.div>
-           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <motion.div
-             initial={{ opacity: 0, y: 20 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ delay: 0.3 }}
-             className="bg-theme-accent/5 p-4 rounded-xl hover:bg-theme-accent/10 transition-colors"
-            >
-             <p className="text-theme-primary font-semibold text-sm mb-2">
-              Component-based
-             </p>
-             <p className="text-theme-secondary text-sm">
-              Building modular, reusable pieces
-             </p>
-            </motion.div>
-            <motion.div
-             initial={{ opacity: 0, y: 20 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ delay: 0.4 }}
-             className="bg-theme-accent/5 p-4 rounded-xl hover:bg-theme-accent/10 transition-colors"
-            >
-             <p className="text-theme-primary font-semibold text-sm mb-2">
-              Strong typing
-             </p>
-             <p className="text-theme-secondary text-sm">
-              Using TypeScript for better quality
-             </p>
-            </motion.div>
-           </div>
-          </div>
-         </motion.div>
         </div>
        )}
       </motion.div>
