@@ -149,64 +149,123 @@ export default function About() {
 
        {/* Journey Section */}
        {activeTab === 'journey' && (
-        <div className="px-2">
-         <div className="relative border-l-2 border-theme-accent/20">
+        <div className="px-4">
+         <div className="relative">
+          {/* Timeline line */}
+          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-theme-primary via-theme-accent/30 to-transparent"></div>
+
           {[
            {
             year: '2025',
             title: 'WebAlora',
             description: 'Website Developer',
             current: true,
+            icon: '🚀',
            },
            {
             year: '2025',
             title: 'StepNex Technologies',
             description: 'Frontend Developer Intern',
+            icon: '💻',
            },
            {
             year: '2024',
             title: 'The Waiter Company',
             description: 'Frontend Developer Intern',
+            icon: '🍽️',
            },
            {
             year: '2023',
             title: 'Started B.Tech',
             description: 'IT, Manipal University',
+            icon: '🎓',
            },
           ].map((item, index) => (
            <motion.div
             key={index}
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: index * 0.2 }}
-            className="ml-6 mb-8 last:mb-0 relative"
+            transition={{ delay: index * 0.15, duration: 0.5 }}
+            className="relative mb-8 last:mb-0"
            >
+            {/* Timeline dot */}
             <div
-             className={`absolute -left-[25px] top-[10px] w-4 h-4 rounded-full border-2 
-                ${
-                 item.current
-                  ? 'bg-theme-primary border-theme-accent/20'
-                  : 'bg-theme-accent/10 border-theme-primary'
-                }`}
-            />
-            <div
-             className={`relative p-4 rounded-lg transition-all duration-300
-                ${
-                 item.current ? 'bg-theme-accent/10' : 'hover:bg-theme-accent/5'
-                }`}
-            >
-             <span className="text-xs font-medium text-theme-secondary">
-              {item.year}
-             </span>
-             <h3 className="text-base font-semibold text-theme-primary mt-1">
-              {item.title}
-             </h3>
-             <p className="text-sm text-theme-secondary mt-1">
-              {item.description}
-             </p>
+             className="absolute left-6 top-6 w-3 h-3 rounded-full border-2 transform -translate-x-1/2 z-10
+                          bg-theme-background border-theme-primary shadow-lg shadow-theme-primary/20"
+            ></div>
+
+            {/* Content card */}
+            <div className="ml-12">
+             <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.15 + 0.1 }}
+              className={`relative p-6 rounded-2xl border group
+                         ${
+                          item.current
+                           ? 'bg-gradient-to-br from-theme-accent/20 to-theme-accent/10 border-theme-primary/30 shadow-lg shadow-theme-primary/10'
+                           : 'bg-theme-accent/5 border-theme-accent/20 hover:bg-theme-accent/10 hover:border-theme-accent/30 hover:shadow-md'
+                         }
+                         ${item.current ? 'ring-1 ring-theme-primary/20' : ''}`}
+             >
+              {/* Icon */}
+              <div
+               className="absolute -top-3 -left-3 w-8 h-8 rounded-full bg-theme-background border-2 border-theme-accent/30 
+                            flex items-center justify-center text-lg shadow-md"
+              >
+               {item.icon}
+              </div>
+
+              {/* Current badge */}
+              {item.current && (
+               <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.5 }}
+                className="absolute -top-2 -right-2 px-2 py-1 bg-theme-primary text-theme-background text-xs font-medium rounded-full"
+               >
+                Current
+               </motion.div>
+              )}
+
+              {/* Year */}
+              <div className="flex items-center gap-3 mb-3">
+               <span className="text-sm font-bold text-theme-primary bg-theme-accent/20 px-3 py-1 rounded-full">
+                {item.year}
+               </span>
+               {item.current && (
+                <span className="text-xs text-theme-secondary bg-theme-accent/10 px-2 py-1 rounded-full">
+                 Present
+                </span>
+               )}
+              </div>
+
+              {/* Title */}
+              <h3
+               className={`text-lg font-bold mb-2 transition-colors
+                             ${
+                              item.current
+                               ? 'text-theme-primary'
+                               : 'text-theme-primary group-hover:text-theme-primary'
+                             }`}
+              >
+               {item.title}
+              </h3>
+
+              {/* Description */}
+              <p className="text-sm text-theme-secondary leading-relaxed">
+               {item.description}
+              </p>
+
+              {/* Hover effect */}
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-theme-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+             </motion.div>
             </div>
            </motion.div>
           ))}
+
+          {/* End line decoration */}
+          <div className="absolute left-6 bottom-0 w-0.5 h-4 bg-gradient-to-b from-theme-accent/30 to-transparent"></div>
          </div>
         </div>
        )}
