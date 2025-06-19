@@ -10,20 +10,6 @@ export default function About() {
  const contentRef = useRef<HTMLDivElement>(null);
 
  useEffect(() => {
-  const updateLayout = () => {
-   // Reset scroll position when component mounts
-   if (contentRef.current) {
-    contentRef.current.scrollTop = 0;
-   }
-  };
-
-  updateLayout();
-  window.addEventListener('resize', updateLayout);
-  return () => window.removeEventListener('resize', updateLayout);
- }, []);
-
- // Reset scroll when tab changes
- useEffect(() => {
   if (contentRef.current) {
    contentRef.current.scrollTop = 0;
   }
@@ -37,9 +23,9 @@ export default function About() {
  };
 
  return (
-  <div className="relative flex items-center justify-center w-full h-screen overflow-hidden pt-16 pb-8">
-   <div className="w-full max-w-4xl mx-auto px-4 h-full flex flex-col">
-    {/* About Me Section - Fixed at top */}
+  <section className="relative w-full h-[100dvh] bg-theme-background">
+   <div className="w-full h-full max-w-4xl mx-auto px-4 pt-16 flex flex-col">
+    {/* About Me Section */}
     <motion.div
      initial={{ opacity: 0, y: 20 }}
      animate={{ opacity: 1, y: 0 }}
@@ -56,8 +42,8 @@ export default function About() {
      </p>
     </motion.div>
 
-    {/* Tab Navigation - Fixed below About section */}
-    <div className="flex justify-between border-b border-theme-accent/20 mb-6 flex-shrink-0 bg-theme-background sticky top-0 z-10">
+    {/* Tab Navigation */}
+    <div className="flex justify-between border-b border-theme-accent/20 mb-6 flex-shrink-0 bg-theme-background sticky top-16 z-10">
      {[
       { id: 'skills', label: 'Skills', icon: <Terminal className="h-4 w-4" /> },
       {
@@ -97,20 +83,9 @@ export default function About() {
     </div>
 
     {/* Scrollable Content Area */}
-    <div
-     ref={contentRef}
-     className="flex-grow overflow-y-auto custom-scrollbar relative"
-     style={{
-      height: 'calc(100vh - 280px)',
-      maskImage:
-       'linear-gradient(to bottom, transparent, black 10px, black 90%, transparent)',
-      WebkitMaskImage:
-       'linear-gradient(to bottom, transparent, black 10px, black 90%, transparent)',
-     }}
-    >
+    <div ref={contentRef} className="flex-1 overflow-y-auto custom-scrollbar">
      <AnimatePresence mode="wait">
-      <motion.div key={activeTab} {...fadeAnimation} className="py-4">
-       {/* Skills Section */}
+      <motion.div key={activeTab} {...fadeAnimation} className="py-4 pb-16">
        {activeTab === 'skills' && (
         <div className="grid grid-cols-1 gap-4">
          {SKILLS.map((skillCategory, index) => (
@@ -147,7 +122,6 @@ export default function About() {
         </div>
        )}
 
-       {/* Journey Section */}
        {activeTab === 'journey' && (
         <div className="px-4">
          <div className="relative">
@@ -270,7 +244,6 @@ export default function About() {
         </div>
        )}
 
-       {/* Education Section */}
        {activeTab === 'education' && (
         <div className="space-y-6">
          <motion.div
@@ -303,7 +276,6 @@ export default function About() {
         </div>
        )}
 
-       {/* Values Section */}
        {activeTab === 'values' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
          {[
@@ -349,7 +321,6 @@ export default function About() {
         </div>
        )}
 
-       {/* Code Style Section */}
        {activeTab === 'code' && (
         <div className="space-y-6">
          <motion.div
@@ -411,6 +382,6 @@ export default function About() {
      </AnimatePresence>
     </div>
    </div>
-  </div>
+  </section>
  );
 }

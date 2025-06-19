@@ -113,73 +113,85 @@ const cardVariants: Variants = {
 
 export default function Setup() {
  return (
-  <div className="min-h-screen bg-[#121212]">
-   <div className="container mx-auto px-4 sm:px-6 py-4 sm:py-8">
-    {/* Header */}
+  <div className="relative flex items-center justify-center w-full min-h-screen bg-[#121212]">
+   <div className="w-full max-w-7xl mx-auto px-4 h-full flex flex-col">
+    {/* Header - Fixed at top */}
     <motion.div
      initial={{ opacity: 0, y: -20 }}
      animate={{ opacity: 1, y: 0 }}
      transition={{ duration: ANIMATION_DURATION.MEDIUM }}
-     className="text-center mb-8 sm:mb-12"
+     className="text-center py-6 flex-shrink-0"
     >
      <Link
       href="/"
-      className="inline-flex items-center gap-2 text-white hover:text-white/80 transition-colors mb-4 sm:mb-6"
+      className="inline-flex items-center gap-2 text-white hover:text-white transition-colors mb-4"
      >
       <ArrowLeft className="w-4 h-4" />
       Back to Home
      </Link>
-     <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-3 sm:mb-4">
+     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4">
       My Setup
      </h1>
-     <p className="text-white/60 text-base sm:text-lg max-w-2xl mx-auto px-2">
+     <p className="text-white/60 text-base sm:text-lg max-w-2xl mx-auto">
       Here&apos;s my current setup with all the gear I use for work, gaming, and
       content creation. These are affiliate links that help support my work.
      </p>
     </motion.div>
 
-    {/* Setup Grid - Optimized for mobile scrolling */}
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-4 md:gap-6 pb-20">
-     {setupItems.map((item, index) => (
-      <motion.div
-       key={item.id}
-       custom={index}
-       variants={cardVariants}
-       initial="hidden"
-       animate="visible"
-       whileHover={{ scale: 1.02 }}
-       className="group relative"
-      >
-       <Link
-        href={item.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block"
+    {/* Scrollable Content Area */}
+    <div
+     className="flex-grow overflow-y-auto custom-scrollbar relative"
+     style={{
+      height: 'calc(100vh - 280px)',
+      maskImage:
+       'linear-gradient(to bottom, transparent, black 10px, black 90%, transparent)',
+      WebkitMaskImage:
+       'linear-gradient(to bottom, transparent, black 10px, black 90%, transparent)',
+     }}
+    >
+     {/* Setup Grid */}
+     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-6 py-4">
+      {setupItems.map((item, index) => (
+       <motion.div
+        key={item.id}
+        custom={index}
+        variants={cardVariants}
+        initial="hidden"
+        animate="visible"
+        whileHover={{ scale: 1.02 }}
+        className="group relative bg-[#1a1a1a] rounded-xl overflow-hidden"
        >
-        <div className="rounded-lg sm:rounded-xl overflow-hidden bg-[#1a1a1a] p-4 sm:p-6 h-full hover:bg-[#252525] transition-colors">
-         <div className="flex items-center justify-between mb-2">
-          <h3 className="text-lg sm:text-xl font-semibold text-white line-clamp-1">
-           {item.name}
-          </h3>
-          <ExternalLink className="w-4 h-4 text-white/60 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 ml-2" />
+        <Link
+         href={item.link}
+         target="_blank"
+         rel="noopener noreferrer"
+         className="block h-full"
+        >
+         <div className="p-6 h-full hover:bg-[#252525] transition-colors duration-300">
+          <div className="flex items-center justify-between mb-3">
+           <h3 className="text-xl font-semibold text-white line-clamp-1">
+            {item.name}
+           </h3>
+           <ExternalLink className="w-4 h-4 text-white/60 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 ml-2" />
+          </div>
+          <p className="text-base text-white/60 line-clamp-2">
+           {item.description}
+          </p>
          </div>
-         <p className="text-sm sm:text-base text-white/60 line-clamp-2">
-          {item.description}
-         </p>
-        </div>
-       </Link>
-      </motion.div>
-     ))}
+        </Link>
+       </motion.div>
+      ))}
+     </div>
     </div>
 
-    {/* Footer - Fixed at bottom on mobile */}
+    {/* Footer */}
     <motion.div
      initial={{ opacity: 0 }}
      animate={{ opacity: 1 }}
      transition={{ delay: 0.5, duration: ANIMATION_DURATION.MEDIUM }}
-     className="fixed bottom-0 left-0 right-0 bg-[#121212] border-t border-white/10 p-4 text-center"
+     className="py-4 text-center flex-shrink-0 border-t border-white/10"
     >
-     <p className="text-white/60 text-xs sm:text-sm max-w-2xl mx-auto">
+     <p className="text-white/60 text-sm max-w-2xl mx-auto">
       As an Amazon Associate, I earn from qualifying purchases. These links help
       support my work at no extra cost to you.
      </p>
