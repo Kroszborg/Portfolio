@@ -22,9 +22,7 @@ export default function EnhancedNavigation() {
 
  // Check if current section needs interactive elements
  const needsInteraction =
-  sectionIndex === Sections.Home ||
-  sectionIndex === Sections.About ||
-  sectionIndex === Sections.Contact;
+  sectionIndex === Sections.Home || sectionIndex === Sections.Contact;
 
  // Check if device is mobile
  useEffect(() => {

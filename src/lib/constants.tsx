@@ -222,12 +222,12 @@ export const experiences = [
 // Skills data for the About section - updated from resume
 export const SKILLS: SkillCategory[] = [
  {
-  category: 'Frontend Development',
+  category: 'Frontend',
   items: [
-   'React.js',
-   'Next.js',
-   'TypeScript',
+   'React.js (Components, Hooks, Redux)',
+   'Next.js (SSR, API Routes, App Router)',
    'JavaScript (ES6+)',
+   'TypeScript',
    'HTML5',
    'CSS3',
    'Tailwind CSS',
@@ -237,27 +237,18 @@ export const SKILLS: SkillCategory[] = [
  },
  {
   category: 'Backend & Database',
-  items: ['Node.js', 'Express.js', 'MongoDB', 'MySQL', 'Python', 'REST APIs'],
+  items: ['Node.js', 'Express.js', 'MongoDB', 'MySQL', 'Python'],
  },
  {
-  category: 'Developer Tools',
+  category: 'Developer Tools & Platforms',
   items: [
    'Git',
    'Docker',
    'Webpack',
    'VS Code',
    'Vercel',
-   'CI/CD',
-   'SEO Optimization',
-  ],
- },
- {
-  category: 'Technical Skills',
-  items: [
-   'Responsive Design',
-   'Performance Optimization',
-   'Web Accessibility',
-   'Analytics Integration',
+   'CI/CD (e.g., GitHub Actions)',
+   'Google Analytics',
   ],
  },
 ];

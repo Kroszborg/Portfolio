@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SKILLS } from '@/lib/constants';
-import { Code, Book, Heart, Terminal } from 'lucide-react';
+import { Terminal } from 'lucide-react';
 import { useSection } from '@/lib/hooks';
 import { Sections } from '@/lib/types';
 
@@ -11,18 +11,6 @@ export default function About() {
  const [activeTab, setActiveTab] = useState('skills');
  const contentRef = useRef<HTMLDivElement>(null);
  const { sectionIndex } = useSection();
- const touchStartY = useRef<number | null>(null);
- const [isMobile, setIsMobile] = useState(false);
-
- // Check if device is mobile
- useEffect(() => {
-  const checkMobile = () => {
-   setIsMobile(window.innerWidth < 768);
-  };
-  checkMobile();
-  window.addEventListener('resize', checkMobile);
-  return () => window.removeEventListener('resize', checkMobile);
- }, []);
 
  // Reset scroll position when section changes
  useEffect(() => {
@@ -43,39 +31,6 @@ export default function About() {
   animate: { opacity: 1, y: 0 },
   exit: { opacity: 0, y: -20 },
   transition: { duration: 0.3 },
- };
-
- const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-  if (!isMobile) return;
-
-  touchStartY.current = e.touches[0].clientY;
-  const el = e.currentTarget;
-  const isAtTop = el.scrollTop <= 0;
-  const isAtBottom =
-   Math.abs(el.scrollHeight - el.scrollTop - el.clientHeight) < 1;
-
-  if (!isAtTop && !isAtBottom) {
-   e.stopPropagation();
-  }
- };
-
- const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-  if (!isMobile || !touchStartY.current) return;
-
-  const currentY = e.touches[0].clientY;
-  const deltaY = touchStartY.current - currentY;
-  const el = e.currentTarget;
-  const isAtTop = el.scrollTop <= 0;
-  const isAtBottom =
-   Math.abs(el.scrollHeight - el.scrollTop - el.clientHeight) < 1;
-
-  // Allow section navigation only at edges and in the correct direction
-  if ((isAtTop && deltaY < 0) || (isAtBottom && deltaY > 0)) {
-   return;
-  }
-
-  // Otherwise prevent section navigation
-  e.stopPropagation();
  };
 
  return (
@@ -129,15 +84,11 @@ export default function About() {
     {/* Scrollable Content Area */}
     <div
      ref={contentRef}
-     className={`flex-1 overflow-y-auto custom-scrollbar ${
-      isMobile ? 'overscroll-contain' : ''
-     }`}
+     className="flex-1 overflow-y-auto custom-scrollbar overscroll-contain"
      style={{
-      touchAction: isMobile ? 'pan-y pinch-zoom' : 'auto',
+      touchAction: 'pan-y pinch-zoom',
       WebkitOverflowScrolling: 'touch',
      }}
-     onTouchStart={handleTouchStart}
-     onTouchMove={handleTouchMove}
     >
      <AnimatePresence mode="wait">
       <motion.div key={activeTab} {...fadeAnimation} className="py-4 pb-16">

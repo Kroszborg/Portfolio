@@ -15,12 +15,10 @@ export default function Projects() {
  // Initialize to first project when entering Projects section
  useEffect(() => {
   if (sectionIndex === Sections.Projects) {
-   // Only update subsection if it's out of range
-   if (subsectionIndex >= PROJECTS_ITEMS.length || subsectionIndex < 0) {
-    setSubsectionIndex(0);
-   }
+   // Always reset to first project when entering Projects section
+   setSubsectionIndex(0);
   }
- }, [sectionIndex, setSubsectionIndex, subsectionIndex]);
+ }, [sectionIndex, setSubsectionIndex]);
 
  // Update current project when subsectionIndex changes
  useEffect(() => {
