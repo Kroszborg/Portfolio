@@ -69,6 +69,11 @@
   --theme-9-secondary: #ccd6f6;
   --theme-9-accent: #233554;
 
+  --theme-11-background: #121212;
+  --theme-11-primary: #ffffff;
+  --theme-11-secondary: #ffffff;
+  --theme-11-accent: #2A3132;
+
   --background: #ffffff;
   --foreground: #171717;
 }

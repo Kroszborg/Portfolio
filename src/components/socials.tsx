@@ -75,12 +75,11 @@ export default function Socials({ className }: { className?: string }) {
             </Link>
             <Link
                 className="text-theme-primary font-black hover:scale-125 duration-300 transition-transform delay-0"
-                href="https://medium.com/@kroszborg"
-                target='_blank'
-                aria-label={`Abhiman Panwar's Blogs (opens in the new tab)`}
+                href="/setup"
+                aria-label={`Abhiman Panwar's Setup links (opens in the new tab)`}
             >
                 <motion.div custom={0} variants={iconVariants}>
-                     <span>Blog</span>
+                     <span>Setup</span>
                 </motion.div>
             </Link>
         </motion.div>

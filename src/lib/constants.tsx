@@ -5,13 +5,13 @@ import Projects from '@/components/projects';
 import About from '@/components/about';
 import Experiences from '@/components/experiences';
 import Contact from '@/components/contact';
-import Aitriplanner from '@/assets/images/aitriplanner-cover.webp';
-import thewaitercompany from '@/assets/images/thewaitercompany-cover.webp';
-import webalora from '@/assets/images/webalora-cover.webp';
-import Sparkonomy from '@/assets/images/sparkonomy.webp';
-import Metamorpher from '@/assets/images/Metamorpher.webp';
-import Wavex from '@/assets/images/wavex.webp';
-import LocalGovAI from '@/assets/images/LocalGovAI.webp';
+const Aitriplanner = '/assets/images/aitriplanner-cover.webp';
+const thewaitercompany = '/assets/images/thewaitercompany-cover.webp';
+const webalora = '/assets/images/webalora-cover.webp';
+const Sparkonomy = '/assets/images/sparkonomy.webp';
+const Metamorpher = '/assets/images/Metamorpher.webp';
+const Wavex = '/assets/images/wavex.webp';
+const LocalGovAI = '/assets/images/LocalGovAI.webp';
 
 export const ANIMATION_DURATION = {
  SHORT: 0.2,

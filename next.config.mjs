@@ -7,6 +7,20 @@ if (process.env.NODE_ENV === 'development') {
 }
 
 const nextConfig = {
+ images: {
+  unoptimized: true, // Disable image optimization to fix Sharp errors
+  remotePatterns: [
+   {
+    protocol: 'https',
+    hostname: 'm.media-amazon.com',
+    port: '',
+    pathname: '/**',
+   },
+  ],
+ },
+ experimental: {
+  optimizePackageImports: [],
+ },
  webpack(config) {
   const fileLoaderRule = config.module.rules.find((rule) =>
    rule.test?.test?.('.svg')

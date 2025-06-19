@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import Figure from '@/assets/images/figure-2.webp';
+const Figure = '/assets/images/figure-2.webp';
 
 export default function NeonFigure() {
  return (
@@ -10,6 +10,8 @@ export default function NeonFigure() {
    <Image
     src={Figure}
     alt="Julius Caesar Figure"
+    width={291}
+    height={388}
     className="relative z-20 object-cover w-full h-full"
     priority
    />

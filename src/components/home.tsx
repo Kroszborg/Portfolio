@@ -1,37 +1,13 @@
 'use client';
 
-import IntroFigure from '@/assets/images/abhiman.webp';
 import { useSection } from '@/lib/hooks';
 import { Sections } from '@/lib/types';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { BubbleText } from './ui/bubble-text';
+import { usePowerGlitch } from '@/lib/hooks/use-power-glitch';
 
-const glitchConfig = {
- playMode: 'always',
- createContainers: true,
- hideOverflow: false,
- timing: {
-  duration: 5000,
- },
- glitchTimeSpan: {
-  start: 0.5,
-  end: 0.7,
- },
- shake: {
-  velocity: 15,
-  amplitudeX: 0.2,
-  amplitudeY: 0.2,
- },
- slice: {
-  count: 6,
-  velocity: 15,
-  minHeight: 0.02,
-  maxHeight: 0.15,
-  hueRotate: true,
- },
- pulse: false,
-};
+const IntroFigure = '/assets/images/abhiman.webp';
 
 export default function Home() {
  const { setSectionIndex } = useSection();
@@ -39,86 +15,59 @@ export default function Home() {
  const [isMobile, setIsMobile] = useState(false);
 
  useEffect(() => {
-  // Check if mobile for responsive adjustments
   const checkMobile = () => {
-   const mobile = window.innerWidth < 768;
-   setIsMobile(mobile);
-
-   // Set viewport height fix for iOS
-   const vh = window.innerHeight * 0.01;
-   document.documentElement.style.setProperty('--vh', `${vh}px`);
+   setIsMobile(window.innerWidth < 768);
   };
 
   checkMobile();
   window.addEventListener('resize', checkMobile);
 
-  const loadGlitch = async () => {
-   const { PowerGlitch } = await import('powerglitch');
-
-   // Check if mobile
-   const isMobileDevice = window.innerWidth < 768;
-
-   // Create optimized config for mobile
-   const optimizedConfig = {
-    ...glitchConfig,
-    ...(isMobileDevice
-     ? {
-        shake: {
-         velocity: 5,
-         amplitudeX: 0.1,
-         amplitudeY: 0.1,
-        },
-        slice: {
-         count: 3,
-         velocity: 5,
-         minHeight: 0.02,
-         maxHeight: 0.1,
-        },
-        timing: {
-         duration: 7000,
-        },
-       }
-     : {}),
-   };
-
-   PowerGlitch.glitch('#cover', optimizedConfig);
-   PowerGlitch.glitch('#text-effect', {
-    ...optimizedConfig,
-    timing: {
-     duration: isMobileDevice ? 8000 : 10000,
-    },
-    shake: {
-     velocity: isMobileDevice ? 7 : 10,
-     amplitudeX: 0.1,
-     amplitudeY: 0.1,
-    },
-   });
-  };
-
-  loadGlitch();
   setIsLoaded(true);
 
-  // Fix for mobile scrollbar
-  const fixOverflow = () => {
-   if (window.innerWidth < 768) {
-    document.body.classList.add('overflow-hidden');
-    document.documentElement.classList.add('overflow-hidden');
-   } else {
-    document.body.classList.remove('overflow-hidden');
-    document.documentElement.classList.remove('overflow-hidden');
-   }
-  };
-
-  fixOverflow();
-  window.addEventListener('resize', fixOverflow);
-
   return () => {
-   document.body.classList.remove('overflow-hidden');
-   document.documentElement.classList.remove('overflow-hidden');
-   window.removeEventListener('resize', fixOverflow);
    window.removeEventListener('resize', checkMobile);
   };
  }, []);
+
+ // Configure glitch effects based on device
+ const coverConfig = {
+  timing: {
+   duration: isMobile ? 7000 : 2000,
+   iterations: Infinity,
+  },
+  glitchTimeSpan: {
+   start: 0.5,
+   end: 0.7,
+  },
+  shake: {
+   velocity: isMobile ? 5 : 15,
+   amplitudeX: isMobile ? 0.1 : 0.2,
+   amplitudeY: isMobile ? 0.1 : 0.2,
+  },
+  slice: {
+   count: isMobile ? 3 : 6,
+   velocity: isMobile ? 5 : 15,
+   minHeight: 0.02,
+   maxHeight: isMobile ? 0.1 : 0.15,
+   hueRotate: true,
+  },
+ };
+
+ const textConfig = {
+  ...coverConfig,
+  timing: {
+   duration: isMobile ? 8000 : 10000,
+  },
+  shake: {
+   velocity: isMobile ? 7 : 10,
+   amplitudeX: 0.1,
+   amplitudeY: 0.1,
+  },
+ };
+
+ // Initialize glitch effects
+ usePowerGlitch('#cover', coverConfig);
+ usePowerGlitch('#text-effect', textConfig);
 
  return (
   <div className="flex flex-col items-center justify-center w-full h-full overflow-hidden">
@@ -134,6 +83,8 @@ export default function Home() {
         className="w-52 md:w-72 lg:w-80 object-contain"
         src={IntroFigure}
         alt="figure"
+        width={320}
+        height={320}
         priority
         loading="eager"
        />
