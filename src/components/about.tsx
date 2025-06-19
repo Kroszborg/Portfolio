@@ -4,22 +4,45 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SKILLS } from '@/lib/constants';
 import { Code, Book, Heart, Compass, Terminal } from 'lucide-react';
+import { useSection } from '@/lib/hooks';
+import { Sections } from '@/lib/types';
 
 export default function About() {
  const [activeTab, setActiveTab] = useState('skills');
  const contentRef = useRef<HTMLDivElement>(null);
+ const { sectionIndex } = useSection();
 
+ // Reset scroll position when section changes
  useEffect(() => {
   if (contentRef.current) {
    contentRef.current.scrollTop = 0;
   }
  }, [activeTab]);
 
+ // Handle section transitions
+ useEffect(() => {
+  if (sectionIndex !== Sections.About) {
+   // Reset tab when leaving the About section
+   setActiveTab('skills');
+  }
+ }, [sectionIndex]);
+
  const fadeAnimation = {
   initial: { opacity: 0, y: 20 },
   animate: { opacity: 1, y: 0 },
   exit: { opacity: 0, y: -20 },
   transition: { duration: 0.3 },
+ };
+
+ const handleScroll = (e: React.TouchEvent<HTMLDivElement>) => {
+  const el = e.currentTarget;
+  const isAtTop = el.scrollTop <= 0;
+  const isAtBottom =
+   Math.abs(el.scrollHeight - el.scrollTop - el.clientHeight) < 1;
+
+  if (!isAtTop && !isAtBottom) {
+   e.stopPropagation();
+  }
  };
 
  return (
@@ -83,7 +106,17 @@ export default function About() {
     </div>
 
     {/* Scrollable Content Area */}
-    <div ref={contentRef} className="flex-1 overflow-y-auto custom-scrollbar">
+    <div
+     ref={contentRef}
+     className="flex-1 overflow-y-auto custom-scrollbar"
+     style={{
+      touchAction: 'pan-y pinch-zoom',
+      WebkitOverflowScrolling: 'touch',
+      overscrollBehavior: 'contain',
+     }}
+     onTouchStart={handleScroll}
+     onTouchMove={handleScroll}
+    >
      <AnimatePresence mode="wait">
       <motion.div key={activeTab} {...fadeAnimation} className="py-4 pb-16">
        {activeTab === 'skills' && (
