@@ -102,14 +102,6 @@ export default function About() {
            transition={{ delay: index * 0.1 }}
            className="bg-theme-accent/10 px-4 py-3 rounded-lg border border-theme-accent/10"
           >
-           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-sm font-medium text-theme-primary flex items-center gap-2">
-             {skillCategory.category}
-             <span className="px-1.5 py-0.5 text-xs rounded-full bg-theme-accent/20 text-theme-secondary">
-              {skillCategory.items.length}
-             </span>
-            </h3>
-           </div>
            <div className="flex flex-wrap gap-2">
             {skillCategory.items.map((skill, i) => (
              <motion.span
